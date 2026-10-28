@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DonutSMP Bot Guide · 使用指南</title>
+<meta name="description" content="Complete setup and command guide for the DonutSMP Discord bot (English / 中文). 完整的 DonutSMP Discord 机器人安装与指令指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7f9; --surface:#ffffff; --sunk:#fbebf1; --ink:#2a1633; --muted:#6a5776; --line:#ecd6e0;
+  --accent:#c91d66; --accent-ink:#ffffff; --sprinkle:#0e8fb3; --ok:#18915a; --warn:#b36b00; --bad:#c62d3a;
+  --code-bg:#2a1633; --code-ink:#ffe9f3; --shadow:0 1px 0 rgba(42,22,51,.04);
+  --display:"Bricolage Grotesque","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --body:"Figtree","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#150f1a; --surface:#1e1626; --sunk:#271c31; --ink:#f7ebf3; --muted:#b9a8c4; --line:#38293f;
+    --accent:#ff6fa8; --accent-ink:#2a0a1a; --sprinkle:#5ad1ef; --ok:#4ad68f; --warn:#ffb547; --bad:#ff7b86;
+    --code-bg:#0e0912; --code-ink:#ffe3f0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#150f1a; --surface:#1e1626; --sunk:#271c31; --ink:#f7ebf3; --muted:#b9a8c4; --line:#38293f;
+  --accent:#ff6fa8; --accent-ink:#2a0a1a; --sprinkle:#5ad1ef; --ok:#4ad68f; --warn:#ffb547; --bad:#ff7b86;
+  --code-bg:#0e0912; --code-ink:#ffe3f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+html[data-lang="zh"] body{line-height:1.8}
+/* language switching: every translatable block exists twice */
+html[data-lang="en"] .zh, html[data-lang="zh"] .en{display:none !important}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sprinkle);outline-offset:2px;border-radius:4px}
+code,kbd{font-family:var(--mono);font-size:.86em}
+:not(pre)>code{background:var(--sunk);border:1px solid var(--line);padding:.08em .38em;border-radius:5px;word-break:break-word}
+h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;margin-bottom:.4em}
+h3{font-size:1.25rem;font-weight:700;margin:2em 0 .5em}
+p{margin:.7em 0}
+ul,ol{padding-left:1.3em}
+li{margin:.3em 0}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.05rem var(--display);color:var(--ink);text-decoration:none;margin-right:auto}
+.ring{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--bg) 0 24%,transparent 25%),conic-gradient(var(--accent),#ffb3d1,var(--accent));box-shadow:inset 0 0 0 3px var(--accent);position:relative;flex:none}
+.ring::after{content:"";position:absolute;left:5px;top:6px;width:4px;height:2px;border-radius:2px;background:var(--sprinkle);transform:rotate(30deg);box-shadow:11px 3px 0 #ffd23f,5px 12px 0 var(--sprinkle),12px -1px 0 #fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px}
+.seg button,.icon-btn{font:600 .85rem var(--body);border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px}
+.menu-btn{display:none}
+
+/* ---- layout ---- */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;padding:22px 14px 30px 20px;border-right:1px solid var(--line)}
+nav.side a{display:block;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.93rem;border-left:2px solid transparent}
+nav.side a:hover{color:var(--ink);background:var(--sunk)}
+nav.side a.on{color:var(--ink);font-weight:600;border-left-color:var(--accent);background:var(--sunk)}
+nav.side .grp{margin:16px 10px 4px;font-size:.78rem;color:var(--muted);font-weight:600}
+main{padding:0 clamp(18px,4vw,56px) 80px;min-width:0}
+section{padding-top:54px}
+.prose{max-width:74ch}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch}
+
+/* ---- hero ---- */
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:800;letter-spacing:-.025em;max-width:15ch}
+html[data-lang="zh"] .hero h1{max-width:16em;letter-spacing:0;font-size:clamp(2rem,5vw,3.3rem);text-wrap:balance}
+.journey{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.chlist{background:var(--sunk);padding:12px 8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.chlist .cat{font:600 .76rem var(--body);color:var(--muted);padding:2px 10px 6px}
+.chlist button{display:flex;align-items:center;gap:8px;text-align:left;font:500 .88rem var(--mono);color:var(--muted);background:transparent;border:0;border-radius:6px;padding:7px 10px;cursor:pointer;position:relative}
+.chlist button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.chlist button[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--ink)}
+.chlist button.pulse::after{content:"";position:absolute;right:10px;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:ping 1s ease-out 1}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+.jdetail{padding:22px 26px}
+.jdetail h3{margin:0 0 .3em;font-size:1.3rem}
+.jdetail .who{display:inline-block;font:600 .8rem var(--body);color:var(--sprinkle);margin-bottom:.4em}
+.jdetail p{margin:.4em 0;max-width:56ch}
+.jdetail code{display:inline-block}
+
+/* ---- generic components ---- */
+.note{border-left:4px solid var(--sprinkle);background:var(--sunk);padding:11px 16px;border-radius:0 9px 9px 0;margin:1.2em 0;max-width:74ch}
+.note.warn{border-left-color:var(--warn)} .note.bad{border-left-color:var(--bad)} .note.ok{border-left-color:var(--ok)}
+.note b:first-child{display:block;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:1em 0}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .85rem var(--body);color:var(--muted);background:var(--sunk);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+pre{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow:auto;font:400 .88rem/1.6 var(--mono);margin:1em 0;max-width:100%}
+pre code{font-size:inherit}
+.copy{position:absolute;top:8px;right:8px;font:600 .74rem var(--body);background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 9px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.22)}
+.pill{display:inline-block;font:600 .74rem var(--body);padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);white-space:nowrap}
+.p-supreme{background:#c91d66;border-color:#c91d66;color:#fff}
+.p-admin{background:#7a3fd1;border-color:#7a3fd1;color:#fff}
+.p-srmod{background:#2563c9;border-color:#2563c9;color:#fff}
+.p-mod{background:#0e8fb3;border-color:#0e8fb3;color:#fff}
+.p-helper{background:#18915a;border-color:#18915a;color:#fff}
+.p-anyone{background:var(--sunk)}
+.steps{list-style:none;padding:0;margin:1.2em 0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 48px;margin:0;border-left:2px solid var(--line);margin-left:15px}
+.steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:-17px;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 .9rem var(--display)}
+.steps>li>b:first-child{display:block;font:700 1.08rem var(--display);margin-bottom:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:.35em 0}
+.chk input{margin-top:.38em;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;border-radius:99px;background:var(--sunk);border:1px solid var(--line);overflow:hidden;max-width:420px;margin:.6em 0}
+.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.field{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:1em 0}
+.field label{display:flex;flex-direction:column;font:600 .85rem var(--body);color:var(--muted);gap:4px}
+input[type=number],input[type=search],select{font:500 1rem var(--body);padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=number]{width:110px}
+.readout{display:flex;flex-wrap:wrap;gap:6px 34px;margin:.4em 0}
+.readout div{display:flex;flex-direction:column}
+.readout b{font:800 1.7rem var(--display);line-height:1.1}
+.readout span{font-size:.85rem;color:var(--muted)}
+/* activity timeline */
+.tl{position:relative;margin:34px 8px 58px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ok) 0 var(--w1,50%),var(--warn) var(--w1,50%) 100%)}
+.tl .m{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--surface);border:4px solid var(--ink)}
+.tl .m span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:600 .8rem var(--body);white-space:nowrap;text-align:center;line-height:1.3}
+.tl .m.a{left:0;border-color:var(--ok)} .tl .m.b{left:var(--w1,50%);border-color:var(--warn)} .tl .m.c{left:100%;border-color:var(--bad)}
+.tl .m.a span{transform:translateX(-12%);text-align:left}.tl .m.c span{transform:translateX(-88%);text-align:right}
+/* command reference */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chips button{font:600 .82rem var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmdlist{margin:12px 0}
+.cmd{display:grid;grid-template-columns:minmax(210px,.9fr) 118px minmax(0,2fr);gap:6px 18px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:start}
+.cmd code.n{background:none;border:0;padding:0;font-weight:600;color:var(--accent);font-size:.92rem;word-break:break-word}
+.cmd .a{display:block;color:var(--muted);font-size:.84rem;font-family:var(--mono);margin-top:2px;word-break:break-word}
+.cmd .d{font-size:.95rem}
+.count{color:var(--muted);font-size:.9rem;margin:6px 0}
+.empty{padding:26px 4px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:10px 2px;max-width:74ch}
+summary{cursor:pointer;font-weight:600;list-style:none;padding:2px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.2em;color:var(--accent);font-weight:800}
+details[open] summary::before{content:"–"}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  nav.side{position:fixed;inset:57px 0 0 0;z-index:25;background:var(--bg);height:auto;transform:translateX(-102%);transition:transform .2s;border-right:0;padding:16px 22px}
+  body.menu nav.side{transform:none}
+  .menu-btn{display:inline-block}
+  .journey{grid-template-columns:1fr}.chlist{border-right:0;border-bottom:1px solid var(--line)}
+  .two{grid-template-columns:1fr}
+  .cmd{grid-template-columns:1fr;gap:3px}
+  .brand span.t{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none !important;transition:none !important}}
+@media print{.bar,nav.side{display:none}.shell{display:block}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <a class="brand" href="#top"><i class="ring"></i><span class="t">DonutSMP Bot</span></a>
+  <div class="seg" role="group" aria-label="Language / 语言">
+    <button id="btnEn" aria-pressed="true" type="button">English</button>
+    <button id="btnZh" aria-pressed="false" type="button" lang="zh">中文</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light / dark mode">
+    <span class="en">Dark mode</span><span class="zh">深色模式</span>
+  </button>
+</header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Contents">
+  <div class="grp"><span class="en">Start here</span><span class="zh">从这里开始</span></div>
+  <a href="#overview"><span class="en">What the bot does</span><span class="zh">机器人功能总览</span></a>
+  <a href="#setup"><span class="en">First-time setup</span><span class="zh">首次安装</span></a>
+  <a href="#roles"><span class="en">Roles & permissions</span><span class="zh">身份组与权限</span></a>
+  <div class="grp"><span class="en">Everyday use</span><span class="zh">日常使用</span></div>
+  <a href="#service"><span class="en">Build & dig service</span><span class="zh">建造 / 挖掘服务</span></a>
+  <a href="#payments"><span class="en">Payments & refunds</span><span class="zh">付款与退款</span></a>
+  <a href="#tickets"><span class="en">Support tickets</span><span class="zh">客服工单</span></a>
+  <a href="#builders"><span class="en">Builders & applications</span><span class="zh">建造者与申请</span></a>
+  <a href="#strikes"><span class="en">Strikes</span><span class="zh">警告 (Strike)</span></a>
+  <a href="#activity"><span class="en">Activity check</span><span class="zh">活跃度检查</span></a>
+  <a href="#loa"><span class="en">Leave of absence (LOA)</span><span class="zh">请假 (LOA)</span></a>
+  <a href="#levels"><span class="en">Levelling</span><span class="zh">等级系统</span></a>
+  <a href="#ratings"><span class="en">Ratings</span><span class="zh">评分</span></a>
+  <a href="#mod"><span class="en">Moderation & extras</span><span class="zh">管理与其他</span></a>
+  <div class="grp"><span class="en">Reference</span><span class="zh">参考</span></div>
+  <a href="#commands"><span class="en">All commands</span><span class="zh">全部指令</span></a>
+  <a href="#config"><span class="en">Configuration</span><span class="zh">配置项</span></a>
+  <a href="#trouble"><span class="en">Troubleshooting & FAQ</span><span class="zh">故障排除与常见问题</span></a>
+</nav>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<div class="hero">
+  <div>
+    <h1><span class="en">Run the whole shop from one bot.</span><span class="zh">一个机器人，管好整个服务店。</span></h1>
+    <p class="lede en">Tickets, payments, builders, strikes, activity checks, levels and moderation for your DonutSMP community. This guide covers every feature and every command, and walks you through the setup from zero.</p>
+    <p class="lede zh">为你的 DonutSMP 社区提供工单、付款、建造者管理、警告、活跃度检查、等级和管理功能。本指南涵盖每一项功能和每一条指令，并带你从零开始完成安装。</p>
+  </div>
+
+  <div class="journey" aria-label="Ticket journey">
+    <div class="chlist" role="tablist" id="chlist">
+      <div class="cat"><span class="en">A build ticket's channel name changes as it moves</span><span class="zh">建造工单的频道名会随进度变化</span></div>
+    </div>
+    <div class="jdetail" id="jdetail" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ============================ OVERVIEW ============================ -->
+<section id="overview">
+  <h2><span class="en">What the bot does</span><span class="zh">机器人功能总览</span></h2>
+  <div class="prose en">
+    <p>The bot is built for a Minecraft building and digging service on Discord. A customer opens a ticket, the price is set, a payment confirmer checks the money, a builder claims the job, and when it is finished the builder gets a payment entry. Around that core flow it also runs your community.</p>
+    <ul>
+      <li><b>Build / Dig service</b>: price, payment check, claim, confirm, done, with automatic payout and refund entries.</li>
+      <li><b>Three ticket panels</b>: Support, Spawner, Giveaway Claim.</li>
+      <li><b>Builder management</b>: applications by DM, IGN storage, tier roles, leaderboard, preset prices.</li>
+      <li><b>Strikes</b>: 3 active strikes remove the Builder role. Strikes expire after 30 days.</li>
+      <li><b>Activity check</b>: a green-tick message; builders who do not react get a warning, then a strike.</li>
+      <li><b>LOA</b>: leave of absence with an <code>[LOA]</code> nickname tag and exemption from activity checks.</li>
+      <li><b>Ratings</b>: 1-5 star DM after a ticket closes, with a daily summary chart.</li>
+      <li><b>Levelling</b>: XP from chat and voice on an exponential curve, with anti-spam rules and role rewards.</li>
+      <li><b>Moderation</b>: ban, kick, timeout, warn, purge, lock, slowmode, all logged.</li>
+      <li><b>Extras</b>: <code>!afk</code> with messages and reminders, and a calculator.</li>
+    </ul>
+    <p>Everything is stored in one JSON file (<code>data/db.json</code>), so there is no database to install. The bot is restart-safe: timers and pending payments continue after a restart.</p>
+  </div>
+  <div class="prose zh">
+    <p>这个机器人专为 Discord 上的 Minecraft 建造与挖掘服务而设计。顾客开一个工单，设定价格，付款确认员核对款项，建造者接单，完成后建造者会得到一条付款记录。围绕这条核心流程，它还负责管理你的整个社区。</p>
+    <ul>
+      <li><b>建造 / 挖掘服务</b>：定价、确认付款、接单、确认、完成，并自动生成付款和退款记录。</li>
+      <li><b>三个工单面板</b>：客服 (Support)、刷怪笼 (Spawner)、抽奖领取 (Giveaway Claim)。</li>
+      <li><b>建造者管理</b>：私信申请、IGN 记录、等级身份组、排行榜、预设价格。</li>
+      <li><b>警告 (Strike)</b>：累计 3 条有效警告会移除建造者身份组，警告 30 天后过期。</li>
+      <li><b>活跃度检查</b>：发布带绿色勾的消息；没有点勾的建造者先收到警告，再收到 Strike。</li>
+      <li><b>LOA 请假</b>：昵称加上 <code>[LOA]</code> 标签，并免除活跃度检查。</li>
+      <li><b>评分</b>：工单关闭后私信 1-5 分评分，并有每日汇总图表。</li>
+      <li><b>等级系统</b>：聊天和语音获得经验，等级曲线为指数型，带防刷屏规则和身份组奖励。</li>
+      <li><b>管理</b>：封禁、踢出、禁言、警告、清理消息、锁定频道、慢速模式，全部有日志。</li>
+      <li><b>其他</b>：<code>!afk</code>（留言和提醒）与计算器。</li>
+    </ul>
+    <p>所有数据保存在一个 JSON 文件（<code>data/db.json</code>）里，无需安装数据库。机器人重启后不会丢状态：计时器和待处理的付款都会继续。</p>
+  </div>
+</section>
+
+<!-- ============================ SETUP ============================ -->
+<section id="setup">
+  <h2><span class="en">First-time setup</span><span class="zh">首次安装</span></h2>
+  <p class="lede en">Do the four parts in order. Tick the boxes as you go; the page remembers your progress in this browser.</p>
+  <p class="lede zh">请按顺序完成四个部分。完成一项就打一个勾，页面会在本浏览器中记住你的进度。</p>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="count" id="progText"></div>
+
+  <h3><span class="en">Part A. Create the bot on Discord</span><span class="zh">A 部分：在 Discord 创建机器人</span></h3>
+  <ol class="steps en">
+    <li><b>Create the application</b>Open the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a> and click <b>New Application</b>.</li>
+    <li><b>Copy the token</b>Go to <b>Bot</b>, click <b>Reset Token</b> and copy it. This is <code>DISCORD_TOKEN</code>. Never share it.</li>
+    <li><b>Turn on both intents</b>On the same page, under <b>Privileged Gateway Intents</b>, switch ON <b>Message Content Intent</b> (needed for <code>!afk</code>, <code>!cfm</code>, <code>!done</code>, <code>!calc</code>) and <b>Server Members Intent</b> (needed so the activity check can list everyone with the Builder role). Save. If either is off, the bot stops at login and tells you which one.</li>
+    <li><b>Copy the Application ID</b>Open <b>General Information</b> and copy the <b>Application ID</b>. This is <code>CLIENT_ID</code>.</li>
+    <li><b>Invite the bot</b>Open <b>OAuth2 → URL Generator</b>. Tick the scopes <code>bot</code> and <code>applications.commands</code>. For permissions choose <b>Administrator</b> (simplest), then open the link and add the bot to your server.</li>
+    <li><b>Copy your IDs</b>In Discord turn on <b>User Settings → Advanced → Developer Mode</b>. Right-click your server icon → <b>Copy Server ID</b> (<code>GUILD_ID</code>). Right-click yourself → <b>Copy User ID</b> (for <code>SUPREME_USER_IDS</code>).</li>
+  </ol>
+  <ol class="steps zh">
+    <li><b>创建应用</b>打开 <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord 开发者后台</a>，点击 <b>New Application</b>。</li>
+    <li><b>复制 Token</b>进入 <b>Bot</b> 页面，点击 <b>Reset Token</b> 并复制。这就是 <code>DISCORD_TOKEN</code>，千万不要泄露。</li>
+    <li><b>开启两个特权 Intent</b>在同一页面的 <b>Privileged Gateway Intents</b> 中，打开 <b>Message Content Intent</b>（<code>!afk</code>、<code>!cfm</code>、<code>!done</code>、<code>!calc</code> 需要）和 <b>Server Members Intent</b>（活跃度检查需要它来列出所有拥有建造者身份组的成员）。保存。如果任何一个没开，机器人会在登录时停止并告诉你是哪一个。</li>
+    <li><b>复制 Application ID</b>进入 <b>General Information</b>，复制 <b>Application ID</b>，这就是 <code>CLIENT_ID</code>。</li>
+    <li><b>邀请机器人</b>进入 <b>OAuth2 → URL Generator</b>，勾选 <code>bot</code> 和 <code>applications.commands</code> 两个 scope。权限选择 <b>Administrator</b>（最省事），然后打开生成的链接，把机器人加入你的服务器。</li>
+    <li><b>复制 ID</b>在 Discord 中打开 <b>用户设置 → 高级 → 开发者模式</b>。右键服务器图标 → <b>复制服务器 ID</b>（<code>GUILD_ID</code>）。右键自己 → <b>复制用户 ID</b>（用于 <code>SUPREME_USER_IDS</code>）。</li>
+  </ol>
+  <div class="note en"><b>Not using Administrator?</b>The bot then needs: Manage Channels, Manage Roles, Manage Messages, Manage Nicknames, Kick, Ban, Moderate Members, Send Messages, Embed Links, Attach Files, Add Reactions, Read Message History and Mention Everyone / All Roles.</div>
+  <div class="note zh"><b>不使用管理员权限？</b>那么机器人需要：管理频道、管理身份组、管理消息、管理昵称、踢出成员、封禁成员、禁言成员、发送消息、嵌入链接、附加文件、添加反应、读取消息历史，以及 @everyone / 提及所有身份组。</div>
+
+  <h3><span class="en">Part B. Install and configure</span><span class="zh">B 部分：安装与配置</span></h3>
+  <div class="prose en"><p>You need <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js 20 or newer</a>. In the bot's folder run:</p></div>
+  <div class="prose zh"><p>需要安装 <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js 20 或更新版本</a>。在机器人文件夹中运行：</p></div>
+<pre><code>npm install
+cp .env.example .env</code></pre>
+  <div class="prose en"><p>Open <code>.env</code> and fill it in:</p></div>
+  <div class="prose zh"><p>打开 <code>.env</code> 并填写：</p></div>
+<pre><code>DISCORD_TOKEN=your-bot-token
+CLIENT_ID=your-application-id
+GUILD_ID=your-server-id
+SUPREME_USER_IDS=123456789012345678
+SUPREME_ROLE_IDS=
+# optional: the in-game account customers pay to
+PAY_IGN=.yourpaymentaccount</code></pre>
+  <div class="note en"><b>Supremes</b>Supremes are the only people who can run <code>/config</code>, <code>/panel</code>, <code>/unclaim</code> and the supreme-only setup commands. They are defined <b>only</b> in <code>.env</code>, never by a command, so nobody can promote themselves.</div>
+  <div class="note zh"><b>Supreme（最高权限者）</b>只有 Supreme 才能使用 <code>/config</code>、<code>/panel</code>、<code>/unclaim</code> 以及其他仅限 Supreme 的设置指令。Supreme 只能在 <code>.env</code> 中定义，不能通过指令授予，所以没有人能给自己提权。</div>
+
+  <h3><span class="en">Part C. Start it</span><span class="zh">C 部分：启动</span></h3>
+<pre><code>npm run deploy   # registers the slash commands (instant). Run again after every update.
+npm start        # starts the bot</code></pre>
+  <p class="en">Keep it running 24/7 on a VPS or bot host, for example with <code>pm2 start src/index.js --name donutsmp</code>. After you update the bot's files always run <code>npm run deploy</code> again so new commands appear.</p>
+  <p class="zh">请让它 24 小时运行（VPS 或机器人托管服务），例如使用 <code>pm2 start src/index.js --name donutsmp</code>。每次更新机器人文件后，都要再运行一次 <code>npm run deploy</code>，新指令才会出现。</p>
+
+  <h3><span class="en">Part D. Configure everything inside Discord</span><span class="zh">D 部分：在 Discord 内完成全部配置</span></h3>
+  <div class="note warn en"><b>Role order matters</b>In <b>Server Settings → Roles</b> drag the bot's role <b>above</b> the staff, builder, tier and level roles. Otherwise it cannot give or remove roles or change nicknames. Roles you want pinged must be mentionable, or the bot needs Mention All Roles (Administrator covers it).</div>
+  <div class="note warn zh"><b>身份组顺序很重要</b>在 <b>服务器设置 → 身份组</b> 中，把机器人的身份组拖到员工、建造者、等级和奖励身份组的<b>上方</b>。否则它无法给予 / 移除身份组或修改昵称。需要被 @ 的身份组必须设为可提及，或者让机器人拥有「提及所有身份组」权限（管理员权限已包含）。</div>
+
+  <div class="prose en"><p><b>D1. Create the channels</b> (private to staff where it makes sense): a category for normal tickets, a category for build/dig tickets, and <code>#payment-claims</code>, <code>#payment-log</code>, <code>#payment-entries</code>, <code>#are-we-legit</code> (vouches), <code>#mod-log</code>, <code>#strikes</code>, <code>#ratings</code>, and so on.</p>
+  <p><b>D2. Tell the bot where they are.</b> Run these as a supreme:</p></div>
+  <div class="prose zh"><p><b>D1. 创建频道</b>（需要的话设为仅员工可见）：一个普通工单分类、一个建造 / 挖掘工单分类，以及 <code>#payment-claims</code>、<code>#payment-log</code>、<code>#payment-entries</code>、<code>#are-we-legit</code>（好评）、<code>#mod-log</code>、<code>#strikes</code>、<code>#ratings</code> 等。</p>
+  <p><b>D2. 告诉机器人这些频道在哪。</b>以 Supreme 身份运行：</p></div>
+<pre><code>/config channel key:tickets_category channel:&lt;category&gt;
+/config channel key:service_category channel:&lt;category&gt;
+/config channel key:pay_claims       channel:#payment-claims
+/config channel key:pay_log          channel:#payment-log
+/config channel key:pay_entries      channel:#payment-entries
+/config channel key:vouch            channel:#are-we-legit
+/config channel key:mod_log          channel:#mod-log
+/config channel key:applications     channel:#builder-applications
+/config channel key:builder_welcome  channel:#welcome-builders
+/config channel key:leaderboard      channel:#leaderboard
+/setstrikechannel channel:#strikes
+/setratingchannel channel:#ratings
+/config channel key:levelup          channel:#level-ups     (optional)</code></pre>
+  <div class="prose en"><p><b>D3. Assign roles and people to groups.</b> Use <code>/config add group:&lt;x&gt; role:@Role</code> or <code>user:@Person</code>; repeat to add more, <code>/config remove</code> to undo. At minimum set <code>builder</code>, <code>payconfirmer</code>, and the staff ladder (<code>helper</code>, <code>mod</code>, <code>srmod</code>, <code>admin</code>). The groups are explained in <a href="#roles">Roles & permissions</a>.</p>
+  <p><b>D4. Set the dig price per block:</b> <code>/config digrate rate:150</code> (accepts <code>k</code>, <code>m</code>, <code>b</code> and decimals like <code>0.5</code>).</p>
+  <p><b>D5. Post the panels</b> in the channels people will use: <code>/panel type:Tickets</code>, <code>/panel type:Services</code>, <code>/panel type:Builder Applications</code>.</p>
+  <p><b>D6. Check everything</b> with <code>/config view</code>.</p></div>
+  <div class="prose zh"><p><b>D3. 把身份组和成员分配到各个组。</b>使用 <code>/config add group:&lt;x&gt; role:@身份组</code> 或 <code>user:@成员</code>，可重复添加，<code>/config remove</code> 撤销。至少设置 <code>builder</code>、<code>payconfirmer</code> 和员工阶梯（<code>helper</code>、<code>mod</code>、<code>srmod</code>、<code>admin</code>）。各个组的含义见<a href="#roles">身份组与权限</a>。</p>
+  <p><b>D4. 设置挖掘每格单价：</b><code>/config digrate rate:150</code>（支持 <code>k</code>、<code>m</code>、<code>b</code> 和 <code>0.5</code> 这样的小数）。</p>
+  <p><b>D5. 在大家会用到的频道发布面板：</b><code>/panel type:Tickets</code>、<code>/panel type:Services</code>、<code>/panel type:Builder Applications</code>。</p>
+  <p><b>D6. 用 <code>/config view</code> 检查全部配置。</b></p></div>
+
+  <h3><span class="en">Setup checklist</span><span class="zh">安装清单</span></h3>
+  <div id="checklist"></div>
+</section>
+
+<!-- ============================ ROLES ============================ -->
+<section id="roles">
+  <h2><span class="en">Roles & permissions</span><span class="zh">身份组与权限</span></h2>
+  <p class="lede en">Who can do what is decided in two layers: a staff ladder, and separate command groups you can give to anyone.</p>
+  <p class="lede zh">谁能做什么由两层决定：员工阶梯，以及可以单独授予任何人的指令组。</p>
+
+  <h3><span class="en">The staff ladder</span><span class="zh">员工阶梯</span></h3>
+  <p class="en">Each tier can do everything the tiers below it can. Supreme comes from <code>.env</code>.</p>
+  <p class="zh">每一级都拥有低于它的所有级别的权限。Supreme 来自 <code>.env</code>。</p>
+  <div class="tw"><table>
+    <tr><th><span class="en">Tier</span><span class="zh">等级</span></th><th><code>/config add group:</code></th><th><span class="en">Adds these abilities</span><span class="zh">新增能力</span></th></tr>
+    <tr><td><span class="pill p-helper">Helper</span></td><td><code>helper</code></td><td><span class="en"><code>/warn</code>, <code>/warnings</code>, ticket commands (<code>/add /remove /rename /close /summary</code>), can see and talk in tickets</span><span class="zh"><code>/warn</code>、<code>/warnings</code>、工单指令（<code>/add /remove /rename /close /summary</code>），可查看并在工单中发言</span></td></tr>
+    <tr><td><span class="pill p-mod">Mod</span></td><td><code>mod</code></td><td><span class="en">+ <code>/kick /timeout /untimeout /purge /lock /unlock /slowmode /clearwarnings /strikes /loa list</code>, <code>/setprice</code>, Confirm Price</span><span class="zh">+ <code>/kick /timeout /untimeout /purge /lock /unlock /slowmode /clearwarnings /strikes /loa list</code>、<code>/setprice</code>、确认价格</span></td></tr>
+    <tr><td><span class="pill p-srmod">Sr.Mod</span></td><td><code>srmod</code></td><td><span class="en">+ <code>/ban /unban</code>, <code>/cancel</code>, <code>/setbuildprice</code>, <code>/removebuildprice</code>, <code>/leaderboardpost</code>, <code>/roleremove</code></span><span class="zh">+ <code>/ban /unban</code>、<code>/cancel</code>、<code>/setbuildprice</code>、<code>/removebuildprice</code>、<code>/leaderboardpost</code>、<code>/roleremove</code></span></td></tr>
+    <tr><td><span class="pill p-admin">Admin</span></td><td><code>admin</code></td><td><span class="en">+ <code>/setign</code>, approve / reject applications, <code>/refund</code>, <b>strikes</b> (<code>/strike /removestrike /removebuilder</code>), <b>activity checks</b>, <b>LOA</b>, <code>/levelignore</code>, <code>/xp</code>, <code>/ratingsummary</code></span><span class="zh">+ <code>/setign</code>、批准 / 拒绝申请、<code>/refund</code>、<b>Strike</b>（<code>/strike /removestrike /removebuilder</code>）、<b>活跃度检查</b>、<b>LOA</b>、<code>/levelignore</code>、<code>/xp</code>、<code>/ratingsummary</code></span></td></tr>
+    <tr><td><span class="pill p-supreme">Supreme</span></td><td><code>.env</code></td><td><span class="en">+ <code>/config /panel /tier /appq /levelrole /setstrikechannel /setratingchannel</code>, force-unclaim, <b>Mark as Paid</b></span><span class="zh">+ <code>/config /panel /tier /appq /levelrole /setstrikechannel /setratingchannel</code>、强制取消接单、<b>标记为已支付</b></span></td></tr>
+  </table></div>
+
+  <h3><span class="en">Command groups</span><span class="zh">指令组</span></h3>
+  <p class="en">Give any of these to any role or user, without putting them on the ladder.</p>
+  <p class="zh">可以把下面任何一个组授予任何身份组或成员，无需放进员工阶梯。</p>
+  <div class="tw"><table>
+    <tr><th><span class="en">Group</span><span class="zh">组</span></th><th><span class="en">What it allows</span><span class="zh">允许的操作</span></th></tr>
+    <tr><td><code>ticket_support</code></td><td><span class="en"><code>/add /remove /rename /close /summary</code>, can talk in service tickets</span><span class="zh"><code>/add /remove /rename /close /summary</code>，可在服务工单中发言</span></td></tr>
+    <tr><td><code>modplus</code></td><td><span class="en"><code>/setprice</code> and the Confirm Price button</span><span class="zh"><code>/setprice</code> 和「确认价格」按钮</span></td></tr>
+    <tr><td><code>preset_cmds</code></td><td><span class="en"><code>/setbuildprice</code>, <code>/removebuildprice</code>, <code>/leaderboardpost</code></span><span class="zh"><code>/setbuildprice</code>、<code>/removebuildprice</code>、<code>/leaderboardpost</code></span></td></tr>
+    <tr><td><code>cancel</code></td><td><span class="en"><code>/cancel</code> (70% refund)</span><span class="zh"><code>/cancel</code>（退款 70%）</span></td></tr>
+  </table></div>
+
+  <h3><span class="en">Ticket and service roles</span><span class="zh">工单与服务身份组</span></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Group</span><span class="zh">组</span></th><th><span class="en">What it controls</span><span class="zh">作用</span></th></tr>
+    <tr><td><code>support</code> / <code>spawner</code> / <code>giveaway</code></td><td><span class="en">Pinged (and given access) on that type of normal ticket</span><span class="zh">在对应类型的普通工单中被 @ 并获得访问权限</span></td></tr>
+    <tr><td><code>builder</code></td><td><span class="en">The one builder role. Pinged on build and dig tickets, can <code>/claim</code> and <code>/summary</code> (one active ticket at a time). <b>This is also the role the activity check pings and checks.</b></span><span class="zh">唯一的建造者身份组。建造和挖掘工单会 @ 它，可使用 <code>/claim</code> 和 <code>/summary</code>（同一时间只能有一张进行中的工单）。<b>活跃度检查也是 @ 并检查这个身份组。</b></span></td></tr>
+    <tr><td><code>payconfirmer</code></td><td><span class="en">Can claim and confirm payments</span><span class="zh">可以接手并确认付款</span></td></tr>
+  </table></div>
+  <p class="en">Normal members get no staff commands: only <code>/calc</code>, <code>!afk</code>, <code>/rank</code>, <code>/levels</code>, <code>/leaderboard</code>, <code>/builderinfo</code> and the panel buttons.</p>
+  <p class="zh">普通成员没有任何员工指令，只能使用 <code>/calc</code>、<code>!afk</code>、<code>/rank</code>、<code>/levels</code>、<code>/leaderboard</code>、<code>/builderinfo</code> 以及面板按钮。</p>
+  <div class="note en"><b>Administrators bypass channel permissions</b>This is a Discord rule. The bot cannot stop a server Administrator from typing in a claimed ticket.</div>
+  <div class="note zh"><b>管理员会绕过频道权限</b>这是 Discord 自身的规则，机器人无法阻止拥有管理员权限的成员在已接单的工单里发言。</div>
+</section>
+
+<!-- ============================ SERVICE ============================ -->
+<section id="service">
+  <h2><span class="en">Build & dig service</span><span class="zh">建造 / 挖掘服务</span></h2>
+  <p class="lede en">The core flow, step by step. Click the channel names at the top of the page to see each stage.</p>
+  <p class="lede zh">核心流程，逐步说明。点击页面顶部的频道名即可查看每个阶段。</p>
+  <ol class="steps en">
+    <li><b>Customer opens a ticket</b>They click <b>Building</b> (IGN, Build No./Schematic, Region) or <b>Digging</b> (IGN, Dimensions <code>x, y, z</code>, Region). All fields are required. A ticket opens as <code>🟡┃awaiting-payment-name</code> and the <code>builder</code> group is pinged. Build tickets also ask for a <code>.litematic</code> / <code>.litematica</code> file (or <code>skip</code>).</li>
+    <li><b>The price is set</b>For a <b>build</b>, builders and ticket support talk with the customer, then a <b>Mod+</b> runs <code>/setprice 1.5m</code>. For a <b>dig</b>, the bot works out <code>x × y × z × rate</code> and shows a <b>Confirm Price</b> button that a Mod+ must press (or override with <code>/setprice</code>). If a preset exists for the build code (<code>/setbuildprice</code>), the bot proposes it, and a Mod+ still confirms.</li>
+    <li><b>Customer pays</b>The bot asks the customer to press <b>I'm Ready To Pay</b> <i>before</i> paying. That pings the <code>payconfirmer</code> group in <code>#payment-claims</code>. A confirmer presses <b>Claim</b> and the customer is told to pay now. See <a href="#payments">Payments & refunds</a>.</li>
+    <li><b>A builder claims it</b>After payment is confirmed the ticket becomes <code>🔴┃unclaimed-name</code> and builders are pinged with the price, <b>what the builder will receive after tax</b>, and the build or dimensions. A builder types <code>/claim</code> (<code>🟢┃claimed-name</code>). Each builder can hold one active ticket. After a claim only the claimer, ticket support, mods and supremes can type. The claimer (or a supreme) can <code>/unclaim</code>. Builders can use <code>/summary</code> at any time.</li>
+    <li><b>Customer confirms</b>When the work is finished the customer types <code>!cfm</code>. The bot asks "Are you fully satisfied?". <b>Yes</b> moves it to <code>✅┃awaiting-done-ign</code>; <b>No</b> tells them to type <code>!cfm</code> again when ready.</li>
+    <li><b>Builder finishes</b>The builder types <code>!done</code>. The ticket becomes <code>✅┃done-ign</code>, a <b>Payment entry <code>P-0001</code></b> is posted in <code>#payment-entries</code>, and the customer is asked to vouch in <code>#are-we-legit</code>.</li>
+  </ol>
+  <ol class="steps zh">
+    <li><b>顾客开工单</b>点击 <b>Building</b>（IGN、建筑编号 / 蓝图、地区）或 <b>Digging</b>（IGN、尺寸 <code>x, y, z</code>、地区）。所有字段必填。工单以 <code>🟡┃awaiting-payment-name</code> 打开，并 @ <code>builder</code> 组。建造工单还会请顾客上传 <code>.litematic</code> / <code>.litematica</code> 文件（或输入 <code>skip</code> 跳过）。</li>
+    <li><b>设定价格</b><b>建造</b>：建造者和工单客服先与顾客沟通，然后由 <b>Mod+</b> 执行 <code>/setprice 1.5m</code>。<b>挖掘</b>：机器人计算 <code>x × y × z × 单价</code> 并显示 <b>Confirm Price（确认价格）</b>按钮，需要 Mod+ 点击（或用 <code>/setprice</code> 覆盖）。如果该建筑编号有预设价格（<code>/setbuildprice</code>），机器人会提议该价格，仍需 Mod+ 确认。</li>
+    <li><b>顾客付款</b>机器人会要求顾客<i>在付款前</i>点击 <b>I'm Ready To Pay（我准备好付款了）</b>。这会在 <code>#payment-claims</code> 中 @ <code>payconfirmer</code> 组。确认员点击 <b>Claim（接手）</b>，顾客随后被告知可以付款。详见<a href="#payments">付款与退款</a>。</li>
+    <li><b>建造者接单</b>付款确认后，工单变为 <code>🔴┃unclaimed-name</code>，并 @ 建造者，附上价格、<b>建造者税后实得金额</b>以及建筑或尺寸信息。建造者输入 <code>/claim</code>（<code>🟢┃claimed-name</code>）。每位建造者同一时间只能有一张进行中的工单。接单后只有接单者、工单客服、管理员和 Supreme 能发言。接单者（或 Supreme）可以 <code>/unclaim</code>。建造者可随时使用 <code>/summary</code>。</li>
+    <li><b>顾客确认</b>工作完成后顾客输入 <code>!cfm</code>，机器人询问「你是否完全满意？」。点<b>是</b>进入 <code>✅┃awaiting-done-ign</code>；点<b>否</b>则提示准备好后再次输入 <code>!cfm</code>。</li>
+    <li><b>建造者完成</b>建造者输入 <code>!done</code>。工单变为 <code>✅┃done-ign</code>，<code>#payment-entries</code> 中发布<b>付款记录 <code>P-0001</code></b>，并请顾客到 <code>#are-we-legit</code> 留下好评。</li>
+  </ol>
+
+  <h3><span class="en">Changing the price after payment</span><span class="zh">付款后修改价格</span></h3>
+  <p class="en">Run <code>/setprice</code> again. <b>Higher</b>: only the difference must be paid (new confirmation; <code>!cfm</code> and <code>!done</code> are blocked until it is paid). <b>Lower</b>: a refund entry for the difference is created and the customer is told. It is locked while a confirmer is handling a payment.</p>
+  <p class="zh">再次执行 <code>/setprice</code>。<b>涨价</b>：只需补差价（需要重新确认；补款前 <code>!cfm</code> 和 <code>!done</code> 被锁定）。<b>降价</b>：自动生成差价的退款记录并通知顾客。确认员正在处理付款时无法修改。</p>
+
+  <h3><span class="en">Ticket channel names</span><span class="zh">工单频道名</span></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Name</span><span class="zh">频道名</span></th><th><span class="en">Meaning</span><span class="zh">含义</span></th></tr>
+    <tr><td><code>🟡┃awaiting-payment-name</code></td><td><span class="en">Open, waiting for price and payment</span><span class="zh">已开启，等待定价和付款</span></td></tr>
+    <tr><td><code>🔴┃unclaimed-name</code></td><td><span class="en">Paid, waiting for a builder</span><span class="zh">已付款，等待建造者接单</span></td></tr>
+    <tr><td><code>🟢┃claimed-name</code></td><td><span class="en">A builder is working on it</span><span class="zh">建造者正在处理</span></td></tr>
+    <tr><td><code>✅┃awaiting-done-ign</code></td><td><span class="en">Customer is satisfied, builder must type <code>!done</code></span><span class="zh">顾客已满意，等待建造者输入 <code>!done</code></span></td></tr>
+    <tr><td><code>✅┃done-ign</code></td><td><span class="en">Finished, payout entry created</span><span class="zh">已完成，已生成付款记录</span></td></tr>
+    <tr><td><code>🔵┃refund-name</code></td><td><span class="en">Refunded or cancelled after payment</span><span class="zh">付款后已退款或取消</span></td></tr>
+    <tr><td><code>⚫┃closed-name</code></td><td><span class="en">Cancelled before payment</span><span class="zh">付款前已取消</span></td></tr>
+  </table></div>
+  <div class="note en"><b>Discord limits channel renames</b>Only 2 renames per 10 minutes per channel, and no bot can get around that. A ticket moves through names quickly, so the 3rd and 4th rename are held back. The bot applies the <i>latest</i> name as soon as Discord allows and posts a short notice with the wait. The ticket's real status always updates immediately.</div>
+  <div class="note zh"><b>Discord 限制频道改名次数</b>每个频道每 10 分钟只能改名 2 次，任何机器人都无法绕过。工单状态变化很快，所以第 3、4 次改名会被延后。机器人会在 Discord 允许时立刻应用<i>最新的</i>名称，并发一条说明等待时间的提示。工单的真实状态始终会立即更新。</div>
+</section>
+
+<!-- ============================ PAYMENTS ============================ -->
+<section id="payments">
+  <h2><span class="en">Payments & refunds</span><span class="zh">付款与退款</span></h2>
+  <h3><span class="en">Payment-claim buttons (payment confirmers)</span><span class="zh">付款接手按钮（付款确认员）</span></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Button</span><span class="zh">按钮</span></th><th><span class="en">What happens</span><span class="zh">结果</span></th></tr>
+    <tr><td><b>Claim</b></td><td><span class="en">Only one confirmer can hold it at a time. The customer is told to pay now (in-game to the <code>PAY_IGN</code> account).</span><span class="zh">同一时间只有一位确认员能接手。顾客被告知现在可以付款（游戏内付给 <code>PAY_IGN</code> 账号）。</span></td></tr>
+    <tr><td><b>Confirm Paid</b></td><td><span class="en">The bot DMs the confirmer to send the screenshot. The screenshot and all details are forwarded to <code>#payment-log</code>, the ticket becomes unclaimed and builders are pinged. The claim message is deleted.</span><span class="zh">机器人私信确认员索要截图。截图和所有详情会转发到 <code>#payment-log</code>，工单变为未接单状态并 @ 建造者，接手消息会被删除。</span></td></tr>
+    <tr><td><b>Not Paid</b></td><td><span class="en">The claim closes immediately (no extra payment window). The customer is told the payment was not received and gets a fresh <b>I'm Ready To Pay</b> button.</span><span class="zh">接手立即关闭（没有额外的付款时间）。顾客会被告知未收到款项，并得到一个新的 <b>I'm Ready To Pay</b> 按钮。</span></td></tr>
+    <tr><td><b>Release Claim</b></td><td><span class="en">The claim message is deleted, the customer is pinged "DO NOT PAY, confirmer is offline" and gets a fresh <b>I'm Ready To Pay</b> button.</span><span class="zh">接手消息被删除，顾客被 @ 提示「请勿付款，确认员已离线」，并得到新的 <b>I'm Ready To Pay</b> 按钮。</span></td></tr>
+  </table></div>
+  <div class="note en"><b>Confirmers must allow DMs</b>Payment confirmers must allow direct messages from server members. If a DM fails, the bot tells them. With several pending screenshots, <i>reply</i> to the right DM prompt.</div>
+  <div class="note zh"><b>确认员必须允许私信</b>付款确认员需要允许服务器成员给自己发私信。如果私信失败，机器人会提示。若同时有多张待发截图，请<i>回复</i>对应的那条私信提示。</div>
+
+  <h3><span class="en">Money rules</span><span class="zh">金额规则</span></h3>
+  <ul class="en">
+    <li><b>Builder payout:</b> 100% if the price is below the tax-free limit (default <b>55m</b>); otherwise the price minus tax (default <b>20%</b>). Supremes change them with <code>/config tax</code> and <code>/config taxfree</code>.</li>
+    <li><b>Amount format</b> everywhere: <code>k</code> thousand, <code>m</code> million, <code>b</code> billion, any case. <code>1.5m</code> = 1,500,000, <code>2B</code> = 2,000,000,000, <code>250k</code>, <code>1,500,000</code>. Rejected, never guessed: <code>1,5m</code>, <code>1e6</code>, negatives, <code>5x</code>.</li>
+    <li>A builder payout entry is only created by <code>!done</code>. Cancelling after a builder started creates only the customer's refund entry.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>建造者收入：</b>价格低于免税额度（默认 <b>55m</b>）时拿 100%；否则为价格扣除税（默认 <b>20%</b>）。Supreme 可用 <code>/config tax</code> 和 <code>/config taxfree</code> 修改。</li>
+    <li><b>金额格式</b>（所有输入处通用）：<code>k</code> 千、<code>m</code> 百万、<code>b</code> 十亿，不区分大小写。<code>1.5m</code> = 1,500,000，<code>2B</code> = 2,000,000,000，还可以写 <code>250k</code>、<code>1,500,000</code>。不接受（会被拒绝而不是猜测）：<code>1,5m</code>、<code>1e6</code>、负数、<code>5x</code>。</li>
+    <li>建造者的付款记录只会由 <code>!done</code> 生成。建造者开工后取消，只会生成顾客的退款记录。</li>
+  </ul>
+
+  <h3><span class="en">Refunds</span><span class="zh">退款</span></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Situation</span><span class="zh">情况</span></th><th><span class="en">Result</span><span class="zh">结果</span></th></tr>
+    <tr><td><span class="en">Unclaimed for <b>48 hours</b></span><span class="zh">48 小时无人接单</span></td><td><span class="en">Customer gets <b>100% Refund</b> / <b>Wait for builders</b>. Wait re-pings builders and the question repeats every <b>24 hours</b>.</span><span class="zh">顾客可选择 <b>100% 退款</b> / <b>继续等待</b>。选择等待会再次 @ 建造者，之后每 <b>24 小时</b>重复询问。</span></td></tr>
+    <tr><td><code>/refund</code> <span class="pill p-admin">Admin</span></td><td><span class="en">Instant <b>100%</b> refund entry <code>R-0001</code>, ticket becomes <code>🔵┃refund-name</code> and can no longer be claimed.</span><span class="zh">立即生成 <b>100%</b> 退款记录 <code>R-0001</code>，工单变为 <code>🔵┃refund-name</code>，不能再被接单。</span></td></tr>
+    <tr><td><code>/cancel</code> <span class="pill p-srmod">Sr.Mod</span></td><td><span class="en">Instant <b>70%</b> refund entry. If nothing was paid yet it simply closes the ticket (<code>⚫┃closed-name</code>) with no entry.</span><span class="zh">立即生成 <b>70%</b> 退款记录。如果尚未付款，则只是关闭工单（<code>⚫┃closed-name</code>），不生成记录。</span></td></tr>
+  </table></div>
+  <h3><span class="en">Entries and Mark as Paid</span><span class="zh">记录与「标记为已支付」</span></h3>
+  <p class="en">Every payment (<code>P-0001</code>) and refund (<code>R-0001</code>) entry is an embed in <code>#payment-entries</code> so staff can copy the serial. Each has a <b>Mark as Paid</b> button that only supremes can press. On the entry that ends a ticket (a builder payout after <code>!done</code>, or a refund) it also deletes the ticket.</p>
+  <p class="zh">每条付款（<code>P-0001</code>）和退款（<code>R-0001</code>）记录都是 <code>#payment-entries</code> 中的一条嵌入消息，方便员工复制编号。每条记录都有 <b>Mark as Paid（标记为已支付）</b>按钮，只有 Supreme 能点击。对于会结束工单的记录（<code>!done</code> 之后的建造者付款，或退款），点击后还会删除该工单。</p>
+</section>
+
+<!-- ============================ TICKETS ============================ -->
+<section id="tickets">
+  <h2><span class="en">Support tickets</span><span class="zh">客服工单</span></h2>
+  <p class="en">Post the panel with <code>/panel type:Tickets</code>. Each button opens a private ticket with a form (all fields required) and pings that type's group.</p>
+  <p class="zh">使用 <code>/panel type:Tickets</code> 发布面板。每个按钮会打开一个带表单（全部必填）的私密工单，并 @ 对应类型的组。</p>
+  <div class="tw"><table>
+    <tr><th><span class="en">Button</span><span class="zh">按钮</span></th><th><span class="en">Form fields</span><span class="zh">表单字段</span></th></tr>
+    <tr><td>Support</td><td><span class="en">IGN · How can we help?</span><span class="zh">IGN · 需要什么帮助？</span></td></tr>
+    <tr><td>Spawner</td><td><span class="en">IGN · Buy or Sell · Amount of spawners · Type of spawner</span><span class="zh">IGN · 买或卖 · 刷怪笼数量 · 刷怪笼类型</span></td></tr>
+    <tr><td>Giveaway Claim</td><td><span class="en">IGN · What did you win?</span><span class="zh">IGN · 你赢得了什么？</span></td></tr>
+    <tr><td>Building Service</td><td><span class="en">IGN · Build No./Schematic · Region</span><span class="zh">IGN · 建筑编号 / 蓝图 · 地区</span></td></tr>
+    <tr><td>Digging Service</td><td><span class="en">IGN · Dimensions (x, y, z) · Region</span><span class="zh">IGN · 尺寸 (x, y, z) · 地区</span></td></tr>
+  </table></div>
+  <ul class="en">
+    <li>Normal tickets have a <b>Close Ticket</b> button (owner or staff). <code>/close</code> deletes any ticket (ticket support and up).</li>
+    <li>Limits: 1 open ticket per normal type per user, up to 3 open build/dig tickets per customer (<code>MAX_OPEN_SERVICE_TICKETS</code> in <code>src/config.js</code>).</li>
+    <li>Inside a ticket: <code>/add user</code> adds anyone, <code>/remove user</code> removes someone you added (not the owner or claimer), <code>/rename name</code> renames the channel.</li>
+    <li>Ticket channels give no XP.</li>
+  </ul>
+  <ul class="zh">
+    <li>普通工单有 <b>Close Ticket（关闭工单）</b>按钮（工单所有者或员工可用）。<code>/close</code> 可删除任何工单（工单客服及以上）。</li>
+    <li>限制：每种普通工单每人同时只能开 1 张；建造 / 挖掘工单每位顾客最多同时 3 张（<code>src/config.js</code> 中的 <code>MAX_OPEN_SERVICE_TICKETS</code>）。</li>
+    <li>工单内：<code>/add user</code> 添加任何人，<code>/remove user</code> 移除你添加的人（不能移除所有者或接单者），<code>/rename name</code> 重命名频道。</li>
+    <li>工单频道不产生经验值。</li>
+  </ul>
+</section>
+
+<!-- ============================ BUILDERS ============================ -->
+<section id="builders">
+  <h2><span class="en">Builders & applications</span><span class="zh">建造者与申请</span></h2>
+  <h3><span class="en">Applications</span><span class="zh">建造者申请</span></h3>
+  <p class="en">Applications are open while the panel message exists: post <code>/panel type:Builder Applications</code> to enable (re-post to re-enable), delete the message to stop. The applicant answers in DMs (the IGN is always question 1; add more with <code>/appq add</code>; <code>cancel</code> stops). Each application arrives in the <code>applications</code> channel as one <code>.txt</code> file with <b>Approve</b> and <b>Reject</b> buttons (admins and supremes). <b>Approve</b> gives the <code>builder</code> role, stores the IGN and welcomes them in <code>builder_welcome</code>. <b>Reject</b> asks for a reason, which is sent by DM. One application per person per 3 days.</p>
+  <p class="zh">只要面板消息还在，申请就是开放的：发布 <code>/panel type:Builder Applications</code> 即可开启（重新发布可重新开启），删除该消息即停止。申请人在私信中回答问题（第 1 题永远是 IGN；用 <code>/appq add</code> 添加更多问题；输入 <code>cancel</code> 可取消）。每份申请会以一个 <code>.txt</code> 文件发送到 <code>applications</code> 频道，附带 <b>Approve（批准）</b>和 <b>Reject（拒绝）</b>按钮（管理员和 Supreme 可用）。<b>批准</b>会授予 <code>builder</code> 身份组、记录 IGN，并在 <code>builder_welcome</code> 欢迎对方。<b>拒绝</b>会要求填写原因，并通过私信发给申请人。每人每 3 天只能申请一次。</p>
+
+  <h3><span class="en">Tiers, leaderboard and presets</span><span class="zh">等级身份组、排行榜与预设价格</span></h3>
+  <ul class="en">
+    <li><b>Tiers:</b> <code>/tier add builds:10 role:@Pro</code>. At 10 completed builds (digs count) the builder gets that role and lower tier roles are removed. The generic <code>builder</code> role is never removed.</li>
+    <li><b>Leaderboard:</b> <code>/leaderboard</code> shows the top 10 by completed builds. <code>/leaderboardpost</code> posts it to the leaderboard channel.</li>
+    <li><b>Builder info:</b> <code>/builderinfo [user]</code> shows IGN, builds / digs, rank, total earned, tier, active ticket and last completion.</li>
+    <li><b>IGN:</b> set automatically on approval, or manually with <code>/setign</code>. It is used in payment entries.</li>
+    <li><b>Preset prices:</b> <code>/setbuildprice schematic:G1 price:50m</code>. A build form with that code proposes the price (a Mod+ still presses Confirm Price). <code>/buildprices</code> lists them, <code>/removebuildprice</code> deletes one.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>等级身份组：</b><code>/tier add builds:10 role:@Pro</code>。完成 10 单（挖掘也算）时，建造者获得该身份组，较低等级的身份组会被移除。通用的 <code>builder</code> 身份组永远不会被移除。</li>
+    <li><b>排行榜：</b><code>/leaderboard</code> 显示完成单数前 10 名。<code>/leaderboardpost</code> 把它发布到排行榜频道。</li>
+    <li><b>建造者信息：</b><code>/builderinfo [user]</code> 显示 IGN、建造 / 挖掘数、排名、总收入、等级、进行中的工单和最近完成时间。</li>
+    <li><b>IGN：</b>批准申请时自动记录，也可用 <code>/setign</code> 手动设置，会用于付款记录。</li>
+    <li><b>预设价格：</b><code>/setbuildprice schematic:G1 price:50m</code>。带有该编号的建造表单会自动提议此价格（仍需 Mod+ 点击确认价格）。<code>/buildprices</code> 列出预设，<code>/removebuildprice</code> 删除。</li>
+  </ul>
+  <div class="note en"><b>Bot role position</b>The bot's role must be above the builder and tier roles or role changes fail.</div>
+  <div class="note zh"><b>机器人身份组位置</b>机器人的身份组必须高于建造者和等级身份组，否则身份组变更会失败。</div>
+</section>
+
+<!-- ============================ STRIKES ============================ -->
+<section id="strikes">
+  <h2><span class="en">Strikes</span><span class="zh">警告 (Strike)</span></h2>
+  <p class="lede en">Strikes keep builders accountable. Three active strikes remove the Builder role.</p>
+  <p class="lede zh">Strike 用来约束建造者。累计 3 条有效 Strike 会移除建造者身份组。</p>
+  <ul class="en">
+    <li><code>/strike user note [reporter]</code> (admins) posts a report in the strike channel with the strike number, active count (x/3), reason, reporter, who gave it, and the expiry. The builder gets a DM.</li>
+    <li>A strike is <b>active for 30 days</b>. When it expires the bot announces it.</li>
+    <li>At <b>3 active strikes</b> the Builder role and tier roles are removed and the supreme(s) are pinged: <code>@owner ❌ @guy has had the Builder role removed (3 active strikes)</code>. Those three strikes are then used up.</li>
+    <li><code>/removestrike user strike</code> (admins) removes one by its number. <code>/strikes user</code> (Mod+) lists them.</li>
+    <li><code>/removebuilder user reason</code> (admins) removes the role instantly, for example for scamming. <code>/roleremove user reason</code> (Sr.Mod+) removes it when a builder asks to leave.</li>
+    <li>Set the channel once with <code>/setstrikechannel</code> (supreme). The limit and days are <code>STRIKE_LIMIT</code> and <code>STRIKE_DAYS</code> in <code>src/config.js</code>.</li>
+  </ul>
+  <ul class="zh">
+    <li><code>/strike user note [reporter]</code>（管理员）会在 Strike 频道发布报告，包含 Strike 编号、有效数量 (x/3)、原因、举报人、执行人和过期时间，并私信该建造者。</li>
+    <li>每条 Strike <b>有效 30 天</b>，过期时机器人会公告。</li>
+    <li>累计 <b>3 条有效 Strike</b> 时，建造者身份组和等级身份组会被移除，并 @ Supreme：<code>@owner ❌ @某人 has had the Builder role removed (3 active strikes)</code>。这三条 Strike 随后即被用掉。</li>
+    <li><code>/removestrike user strike</code>（管理员）按编号移除一条。<code>/strikes user</code>（Mod+）查看列表。</li>
+    <li><code>/removebuilder user reason</code>（管理员）立即移除身份组，例如针对诈骗。<code>/roleremove user reason</code>（Sr.Mod+）用于建造者主动要求退出时。</li>
+    <li>用 <code>/setstrikechannel</code>（Supreme）设置一次频道。上限和天数是 <code>src/config.js</code> 中的 <code>STRIKE_LIMIT</code> 和 <code>STRIKE_DAYS</code>。</li>
+  </ul>
+</section>
+
+<!-- ============================ ACTIVITY ============================ -->
+<section id="activity">
+  <h2><span class="en">Activity check</span><span class="zh">活跃度检查</span></h2>
+  <p class="lede en">Post one message, everyone with the Builder role clicks one green tick. People who do not click get a warning, and then a strike.</p>
+  <p class="lede zh">发布一条消息，所有拥有建造者身份组的人点一下绿色勾。没点的人先收到警告，然后收到 Strike。</p>
+
+  <h3><span class="en">How it works</span><span class="zh">工作原理</span></h3>
+  <ol class="steps en">
+    <li><b>An admin starts it</b><code>/activitycheck start</code>. The bot posts a message that pings the Builder role and adds <b>one ✅ reaction</b> itself so people can just click it.</li>
+    <li><b>Deadline 1: warning</b>After <code>hours</code> (default 24) the bot reads who reacted. Every builder who did <b>not</b> react, and is not on LOA, gets a <b>warning</b>: it is saved in <code>/warnings</code> with the reason <i>Inactive - did not react to activity check #N</i>, they get a DM, and they are listed in the channel.</li>
+    <li><b>Deadline 2: strike</b>After a further <code>grace</code> hours (default 24) the bot checks again. Anyone warned who <b>still</b> has not reacted gets a normal <b>strike</b> with the reason <i>Inactive</i>. It is the same strike as <code>/strike</code>: same report, same DM, 30-day expiry, and 3 active strikes remove the Builder role. Anyone who reacted in the meantime is spared.</li>
+  </ol>
+  <ol class="steps zh">
+    <li><b>管理员发起</b><code>/activitycheck start</code>。机器人发布一条 @ 建造者身份组的消息，并<b>自己先加上一个 ✅ 反应</b>，大家直接点击即可。</li>
+    <li><b>第一个截止时间：警告</b><code>hours</code>（默认 24）小时后，机器人读取谁点了反应。每位<b>没有</b>点勾、且不在 LOA 中的建造者会收到<b>警告</b>：警告以 <i>Inactive - did not react to activity check #N</i> 为原因记录到 <code>/warnings</code>，对方会收到私信，并在频道中被列出。</li>
+    <li><b>第二个截止时间：Strike</b>再过 <code>grace</code>（默认 24）小时，机器人再次检查。被警告后<b>仍然</b>没点勾的人会收到一条普通的 <b>Strike</b>，原因为 <i>Inactive</i>。它和 <code>/strike</code> 完全一样：同样的报告、同样的私信、30 天过期，累计 3 条有效 Strike 会移除建造者身份组。期间点了勾的人不会被处罚。</li>
+  </ol>
+
+  <h3><span class="en">Timeline calculator</span><span class="zh">时间线计算器</span></h3>
+  <div class="field">
+    <label><span class="en">hours (until warning)</span><span class="zh">hours（到警告的小时数）</span><input type="number" id="tlH" min="1" max="720" value="24"></label>
+    <label><span class="en">grace (extra hours until strike)</span><span class="zh">grace（到 Strike 的额外小时数）</span><input type="number" id="tlG" min="0" max="720" value="24"></label>
+  </div>
+  <div class="tl" id="tl">
+    <div class="m a"><span id="tlA"></span></div>
+    <div class="m b" id="tlBm"><span id="tlB"></span></div>
+    <div class="m c"><span id="tlC"></span></div>
+  </div>
+  <p class="count" id="tlCmd"></p>
+
+  <h3><span class="en">Commands</span><span class="zh">指令</span></h3>
+<pre><code>/activitycheck start [hours] [grace] [note] [channel]
+/activitycheck status
+/activitycheck cancel</code></pre>
+  <ul class="en">
+    <li><b>start</b>: <code>hours</code> 1-720 (default 24), <code>grace</code> 0-720 (default 24), optional <code>note</code> text in the message, optional <code>channel</code> (default: where you run it). <code>grace:0</code> skips the warning and strikes straight away.</li>
+    <li><b>status</b>: shows how many reacted and who has not yet.</li>
+    <li><b>cancel</b>: stops the running check; nobody is punished for it (warnings already given stay).</li>
+    <li>Only <b>one check runs at a time</b>. Only admins and supremes can use these.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>start</b>：<code>hours</code> 1-720（默认 24），<code>grace</code> 0-720（默认 24），可选 <code>note</code> 附加文字，可选 <code>channel</code>（默认在你执行指令的频道）。<code>grace:0</code> 会跳过警告，直接给 Strike。</li>
+    <li><b>status</b>：显示已有多少人点勾、还有谁没点。</li>
+    <li><b>cancel</b>：停止正在进行的检查，不会因它处罚任何人（已发出的警告保留）。</li>
+    <li><b>同一时间只能有一个检查</b>在运行。只有管理员和 Supreme 可以使用。</li>
+  </ul>
+  <div class="note ok en"><b>Safe on restarts and deleted messages</b>The bot reads the reactions straight from Discord when a deadline passes, so a restart never loses a check. If the check message is deleted, the check is cancelled instead of punishing anyone.</div>
+  <div class="note ok zh"><b>重启和消息被删都不怕</b>到截止时间时，机器人直接从 Discord 读取反应，所以重启不会丢失检查。如果检查消息被删除，检查会被取消，不会处罚任何人。</div>
+  <div class="note en"><b>Who counts as a builder?</b>Everyone who has the role (or user) in the <code>builder</code> group, bots excluded. People on <a href="#loa">LOA</a> are skipped. This needs the <b>Server Members Intent</b> (Part A). The bot also needs Add Reactions, Send Messages and Embed Links in the channel.</div>
+  <div class="note zh"><b>谁算建造者？</b>所有拥有 <code>builder</code> 组中身份组（或被单独添加）的成员，不包括机器人。处于 <a href="#loa">LOA</a> 的人会被跳过。这需要开启 <b>Server Members Intent</b>（A 部分）。机器人还需要在该频道拥有添加反应、发送消息和嵌入链接的权限。</div>
+  <p class="en">Defaults live in <code>src/config.js</code>: <code>ACTIVITY_HOURS</code> and <code>ACTIVITY_GRACE_HOURS</code>. Activity strikes show "Given by" the bot and "Reported by" the admin who started the check.</p>
+  <p class="zh">默认值在 <code>src/config.js</code>：<code>ACTIVITY_HOURS</code> 和 <code>ACTIVITY_GRACE_HOURS</code>。活跃度 Strike 的「执行人」显示为机器人，「举报人」显示为发起检查的管理员。</p>
+</section>
+
+<!-- ============================ LOA ============================ -->
+<section id="loa">
+  <h2><span class="en">Leave of absence (LOA)</span><span class="zh">请假 (LOA)</span></h2>
+  <p class="lede en">For builders who will be away. They get an <code>[LOA]</code> tag and are skipped by activity checks.</p>
+  <p class="lede zh">给要离开一段时间的建造者使用。他们的昵称会加上 <code>[LOA]</code> 标签，并被活跃度检查跳过。</p>
+<pre><code>/loa add user:@Steve reason:exams days:14
+/loa remove user:@Steve
+/loa list</code></pre>
+  <ul class="en">
+    <li><b>add</b> (admins): puts <code>[LOA] </code> in front of the nickname (<code>Steve</code> becomes <code>[LOA] Steve</code>), exempts the person from activity checks, DMs them, and posts a notice in the strike channel. <code>reason</code> and <code>days</code> are optional. With <code>days</code> the LOA ends by itself; without it, it lasts until <code>/loa remove</code>.</li>
+    <li><b>remove</b> (admins): ends the LOA and restores the old nickname (or no nickname). If the person renamed themselves during the LOA, their new name is kept and only the tag is removed.</li>
+    <li><b>list</b> (Mod+): everyone on LOA, when it started and when it ends.</li>
+    <li>Nicknames are capped at 32 characters, so very long names are shortened with an ellipsis. The bot cannot rename the server owner or anyone whose role is above the bot's. In that case the LOA still works and the bot tells you the nickname was not changed.</li>
+    <li>The exemption is checked at the moment a deadline passes, so putting someone on LOA after a check started still spares them.</li>
+  </ul>
+  <ul class="zh">
+    <li><b>add</b>（管理员）：在昵称前加上 <code>[LOA] </code>（<code>Steve</code> 变成 <code>[LOA] Steve</code>），免除该成员的活跃度检查，私信通知对方，并在 Strike 频道发布通知。<code>reason</code> 和 <code>days</code> 均为可选。指定 <code>days</code> 时 LOA 会自动结束；不指定则持续到执行 <code>/loa remove</code>。</li>
+    <li><b>remove</b>（管理员）：结束 LOA 并恢复原昵称（或恢复为无昵称）。如果对方在 LOA 期间自己改了名，则保留新名字，仅移除标签。</li>
+    <li><b>list</b>（Mod+）：列出所有 LOA 成员、开始时间和结束时间。</li>
+    <li>昵称上限为 32 个字符，过长的名字会被截断并加省略号。机器人无法修改服务器所有者或身份组高于机器人的成员的昵称，此时 LOA 依然生效，机器人会告诉你昵称没有被修改。</li>
+    <li>豁免是在截止时间到达的那一刻判断的，所以即使在检查开始之后才让某人请假，他也不会被处罚。</li>
+  </ul>
+</section>
+
+<!-- ============================ LEVELS ============================ -->
+<section id="levels">
+  <h2><span class="en">Levelling</span><span class="zh">等级系统</span></h2>
+  <p class="lede en">XP comes from real conversation in chat and in voice. The level curve is exponential: every level costs 22% more than the one before.</p>
+  <p class="lede zh">经验值来自聊天和语音中的真实交流。等级曲线是指数型的：每一级都比上一级多需要 22% 的经验。</p>
+
+  <h3><span class="en">Level calculator</span><span class="zh">等级计算器</span></h3>
+  <div class="field">
+    <label><span class="en">Level</span><span class="zh">等级</span><input type="number" id="lvIn" min="0" max="100" value="10"></label>
+  </div>
+  <div class="readout">
+    <div><b id="lvNext">-</b><span class="en">XP to go from this level to the next</span><span class="zh">从此等级升到下一级所需经验</span></div>
+    <div><b id="lvTotal">-</b><span class="en">total XP needed to reach this level</span><span class="zh">到达此等级所需的总经验</span></div>
+    <div><b id="lvDays">-</b><span class="en">days at the daily cap (3,800 XP)</span><span class="zh">按每日上限（3,800 经验）需要的天数</span></div>
+  </div>
+  <p class="en">Formula: XP from level <i>n</i> to <i>n</i>+1 = <code>LEVEL_BASE_XP × LEVEL_GROWTH ^ n</code> = <code>100 × 1.22ⁿ</code>. Change both numbers in <code>src/config.js</code>. When the bot starts it silently re-computes everyone's level and level role from their XP, so changing the curve never leaves wrong roles behind.</p>
+  <p class="zh">公式：从第 <i>n</i> 级升到 <i>n</i>+1 级所需经验 = <code>LEVEL_BASE_XP × LEVEL_GROWTH ^ n</code> = <code>100 × 1.22ⁿ</code>。两个数字都可以在 <code>src/config.js</code> 中修改。机器人启动时会根据每个人的经验静默地重新计算等级和等级身份组，所以修改曲线不会留下错误的身份组。</p>
+
+  <h3><span class="en">How XP is earned</span><span class="zh">如何获得经验</span></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Source</span><span class="zh">来源</span></th><th><span class="en">Rules</span><span class="zh">规则</span></th></tr>
+    <tr><td><span class="en">Chat</span><span class="zh">聊天</span></td><td><span class="en">Real messages earn <b>8-20 XP</b> (longer = more). Junk earns 0: too short, "hi hi hi", keyboard smash, only emoji / links / mentions, commands. At most <b>one XP message per 30 seconds</b>. Reposts and near-duplicates (within 30 minutes) earn 0. If you keep going for 10 minutes the reward shrinks (full for 5 messages, 60% up to 10, then 25%). <b>Daily cap: 2,000 XP</b> from chat.</span><span class="zh">有效消息获得 <b>8-20 经验</b>（越长越多）。垃圾内容为 0：太短、「hi hi hi」、乱敲键盘、只有表情 / 链接 / @、指令。<b>每 30 秒最多一条</b>计入经验。30 分钟内的重复或近似重复内容为 0。连续聊 10 分钟奖励会递减（前 5 条全额，到 10 条为 60%，之后 25%）。聊天<b>每日上限 2,000 经验</b>。</span></td></tr>
+    <tr><td><span class="en">Voice</span><span class="zh">语音</span></td><td><span class="en"><b>6 XP per minute</b>, only when you are unmuted in a call with at least one other person who can hear you, and not in the AFK channel. <b>Daily cap: 1,800 XP</b> (5 hours).</span><span class="zh"><b>每分钟 6 经验</b>，仅当你未静音、且通话中至少还有一位能听到你的人，并且不在 AFK 频道时才计算。<b>每日上限 1,800 经验</b>（5 小时）。</span></td></tr>
+    <tr><td><span class="en">No XP</span><span class="zh">不产生经验</span></td><td><span class="en">Ticket channels, and any channel or category an admin turned off with <code>/levelignore</code>.</span><span class="zh">工单频道，以及管理员用 <code>/levelignore</code> 关闭的频道或分类。</span></td></tr>
+  </table></div>
+  <ul class="en">
+    <li><code>/rank [user]</code> shows level, rank, XP bar, messages counted and voice hours. <code>/levels</code> shows the top 10.</li>
+    <li><code>/levelrole add level role</code> (supremes) gives a role at a level; only the <b>highest</b> level role is kept. <code>remove</code> and <code>list</code> manage them.</li>
+    <li><code>/xp set user amount</code> and <code>/xp reset user</code> (admins) fix someone's XP. <code>/levelignore channel</code> toggles a no-XP channel.</li>
+    <li>Level-ups are announced in the <code>levelup</code> channel, or where the person levelled if it is not set.</li>
+  </ul>
+  <ul class="zh">
+    <li><code>/rank [user]</code> 显示等级、排名、经验条、已计入的消息数和语音时长。<code>/levels</code> 显示前 10 名。</li>
+    <li><code>/levelrole add level role</code>（Supreme）在某个等级授予身份组；只保留<b>最高</b>的等级身份组。<code>remove</code> 和 <code>list</code> 用于管理。</li>
+    <li><code>/xp set user amount</code> 和 <code>/xp reset user</code>（管理员）用来修正某人的经验。<code>/levelignore channel</code> 切换某个频道是否不产生经验。</li>
+    <li>升级消息发送到 <code>levelup</code> 频道；如果没设置，则发在该成员升级时所在的频道。</li>
+  </ul>
+</section>
+
+<!-- ============================ RATINGS ============================ -->
+<section id="ratings">
+  <h2><span class="en">Ratings</span><span class="zh">评分</span></h2>
+  <p class="en">When a ticket is closed (<code>/close</code>, the close button, or deleted via Mark as Paid) the person who opened it gets a DM with buttons 1-5, once per ticket. Closed DMs are skipped. Each rating is posted in the ratings channel. Every 24 hours the bot posts a summary: last 24 hours, 7 days, all time, by ticket type, plus a 14-day trend chart that the bot draws itself (no website needed). <code>/ratingsummary</code> (admins) posts it now. Set the channel with <code>/setratingchannel</code> (supreme).</p>
+  <p class="zh">工单关闭时（<code>/close</code>、关闭按钮，或通过「标记为已支付」删除），开工单的人会收到一条带 1-5 分按钮的私信，每张工单只发一次，关闭了私信的会被跳过。每条评分都会发布到评分频道。每 24 小时机器人会发布一份汇总：最近 24 小时、7 天、全部时间、按工单类型分类，以及机器人自己绘制的 14 天趋势图（不需要任何网站）。<code>/ratingsummary</code>（管理员）可立即发布汇总。用 <code>/setratingchannel</code>（Supreme）设置频道。</p>
+</section>
+
+<!-- ============================ MOD ============================ -->
+<section id="mod">
+  <h2><span class="en">Moderation & extras</span><span class="zh">管理与其他</span></h2>
+  <p class="en">All moderation actions are logged to <code>mod_log</code>. Role hierarchy is respected: mods cannot act on supremes, the owner, or anyone with a higher role. Warnings are saved per person; activity-check warnings appear in the same <code>/warnings</code> list.</p>
+  <p class="zh">所有管理操作都会记录到 <code>mod_log</code>。身份组层级会被遵守：管理员不能对 Supreme、服务器所有者或更高身份组的成员操作。警告按人保存；活跃度检查产生的警告也会出现在同一个 <code>/warnings</code> 列表中。</p>
+  <h3><code>!afk [reason]</code></h3>
+  <p class="en">Goes AFK. When someone pings you the bot shows your reason with <b>Leave a message</b> and <b>Remind me when they're back</b> buttons. Sending any message ends AFK: the bot lists the messages left for you (<code>Name : message | time</code>) and DMs everyone who pressed Remind me.</p>
+  <p class="zh">进入 AFK 状态。有人 @ 你时，机器人会显示你的原因，并带有 <b>Leave a message（留言）</b>和 <b>Remind me when they're back（对方回来时提醒我）</b>按钮。发送任何消息即结束 AFK：机器人会列出留给你的消息（<code>名字 : 消息 | 时间</code>），并私信所有点过「提醒我」的人。</p>
+  <h3><code>/calc</code> · <code>!calc</code></h3>
+  <p class="en">A calculator with <code>+ - * /</code> and parentheses, for example <code>(12+3)*4/5</code>. The reply is public.</p>
+  <p class="zh">支持 <code>+ - * /</code> 和括号的计算器，例如 <code>(12+3)*4/5</code>。回复是公开的。</p>
+</section>
+
+<!-- ============================ COMMANDS ============================ -->
+<section id="commands">
+  <h2><span class="en">All commands</span><span class="zh">全部指令</span></h2>
+  <p class="lede en">Search by name or description, or filter by who can use it.</p>
+  <p class="lede zh">可按名称或描述搜索，也可按使用权限筛选。</p>
+  <div class="field"><label style="flex:1;min-width:220px"><span class="en">Search</span><span class="zh">搜索</span><input type="search" id="q" placeholder="e.g. strike, loa, /claim"></label></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="count" id="cmdCount"></div>
+  <div class="cmdlist" id="cmds"></div>
+  <p class="en">Legend: <span class="pill p-supreme">supreme</span> from <code>.env</code> · <span class="pill p-admin">admin</span> · <span class="pill p-srmod">srmod</span> · <span class="pill p-mod">mod</span> · <span class="pill p-helper">helper</span> are ladder tiers (each includes the ones below). Groups and roles are described in <a href="#roles">Roles & permissions</a>.</p>
+  <p class="zh">图例：<span class="pill p-supreme">supreme</span> 来自 <code>.env</code> · <span class="pill p-admin">admin</span> · <span class="pill p-srmod">srmod</span> · <span class="pill p-mod">mod</span> · <span class="pill p-helper">helper</span> 是员工阶梯（每一级包含其下所有级别）。各个组和身份组见<a href="#roles">身份组与权限</a>。</p>
+</section>
+
+<!-- ============================ CONFIG ============================ -->
+<section id="config">
+  <h2><span class="en">Configuration</span><span class="zh">配置项</span></h2>
+  <h3><code>.env</code></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Key</span><span class="zh">键</span></th><th><span class="en">Meaning</span><span class="zh">含义</span></th></tr>
+    <tr><td><code>DISCORD_TOKEN</code></td><td><span class="en">Bot token (required)</span><span class="zh">机器人 Token（必填）</span></td></tr>
+    <tr><td><code>CLIENT_ID</code></td><td><span class="en">Application ID (required)</span><span class="zh">应用 ID（必填）</span></td></tr>
+    <tr><td><code>GUILD_ID</code></td><td><span class="en">Your server ID (required). The bot only works in this one server.</span><span class="zh">你的服务器 ID（必填）。机器人只在这一个服务器中工作。</span></td></tr>
+    <tr><td><code>SUPREME_USER_IDS</code></td><td><span class="en">Comma-separated user IDs of the supremes</span><span class="zh">Supreme 的用户 ID，用英文逗号分隔</span></td></tr>
+    <tr><td><code>SUPREME_ROLE_IDS</code></td><td><span class="en">Comma-separated role IDs of the supremes (optional; use either or both)</span><span class="zh">Supreme 的身份组 ID，用英文逗号分隔（可选，两者可同时使用）</span></td></tr>
+    <tr><td><code>PAY_IGN</code></td><td><span class="en">In-game account customers pay to (optional)</span><span class="zh">顾客付款的游戏内账号（可选）</span></td></tr>
+  </table></div>
+  <h3><code>src/config.js</code></h3>
+  <div class="tw"><table>
+    <tr><th><span class="en">Constant</span><span class="zh">常量</span></th><th><span class="en">Default</span><span class="zh">默认值</span></th><th><span class="en">Meaning</span><span class="zh">含义</span></th></tr>
+    <tr><td><code>DEFAULT_TAX_PCT</code></td><td>20</td><td><span class="en">Tax taken from builder payouts (change live with <code>/config tax</code>)</span><span class="zh">从建造者收入中扣除的税（可用 <code>/config tax</code> 实时修改）</span></td></tr>
+    <tr><td><code>DEFAULT_TAX_FREE_BELOW</code></td><td>55,000,000</td><td><span class="en">Prices below this are tax-free (<code>/config taxfree</code>)</span><span class="zh">低于此价格免税（<code>/config taxfree</code>）</span></td></tr>
+    <tr><td><code>CANCEL_PCT</code> / <code>FULL_REFUND_PCT</code></td><td>70 / 100</td><td><span class="en">Refund percentages</span><span class="zh">退款比例</span></td></tr>
+    <tr><td><code>FIRST_PROMPT_MS</code> / <code>REPEAT_PROMPT_MS</code></td><td>48h / 24h</td><td><span class="en">Unclaimed-ticket prompts</span><span class="zh">无人接单提示的间隔</span></td></tr>
+    <tr><td><code>MAX_OPEN_SERVICE_TICKETS</code></td><td>3</td><td><span class="en">Open build/dig tickets per customer</span><span class="zh">每位顾客同时开启的建造 / 挖掘工单数</span></td></tr>
+    <tr><td><code>STRIKE_LIMIT</code> / <code>STRIKE_DAYS</code></td><td>3 / 30</td><td><span class="en">Active strikes that remove the Builder role / how long a strike lasts</span><span class="zh">移除建造者身份组所需的有效 Strike 数 / 每条 Strike 的有效天数</span></td></tr>
+    <tr><td><code>ACTIVITY_HOURS</code> / <code>ACTIVITY_GRACE_HOURS</code></td><td>24 / 24</td><td><span class="en">Default time to react / extra time before the strike</span><span class="zh">默认点勾时限 / 警告后到 Strike 的额外时间</span></td></tr>
+    <tr><td><code>LOA_TAG</code></td><td><code>[LOA] </code></td><td><span class="en">Nickname prefix during LOA</span><span class="zh">LOA 期间的昵称前缀</span></td></tr>
+    <tr><td><code>LEVEL_BASE_XP</code> / <code>LEVEL_GROWTH</code></td><td>100 / 1.22</td><td><span class="en">Exponential level curve</span><span class="zh">指数型等级曲线</span></td></tr>
+  </table></div>
+  <h3><span class="en">Channel keys for <code>/config channel</code></span><span class="zh"><code>/config channel</code> 的频道键</span></h3>
+  <div class="tw"><table id="chanTable"></table></div>
+  <h3><span class="en">Data and backups</span><span class="zh">数据与备份</span></h3>
+  <p class="en">All data is in <code>data/db.json</code> (a <code>.bak</code> copy is kept). Back it up, and copy it when you move servers. Writes are atomic. If the file is ever corrupted the bot refuses to start and tells you, instead of wiping it.</p>
+  <p class="zh">所有数据保存在 <code>data/db.json</code>（同时保留一份 <code>.bak</code> 备份）。请定期备份，换服务器时把它一并复制过去。写入是原子的。如果文件损坏，机器人会拒绝启动并提示你，而不会清空数据。</p>
+  <h3><span class="en">Project layout</span><span class="zh">项目结构</span></h3>
+<pre><code>src/
+  index.js            start-up, event routing
+  deploy-commands.js  registers slash commands
+  config.js           .env loader + business constants
+  features/
+    moderation.js     ban/kick/timeout/warn/purge/lock/...
+    config-cmd.js     /config (supremes)
+    panels.js         /panel
+    tickets.js        Support / Spawner / Giveaway tickets
+    service.js        Build/Dig service flow (+ service-ui.js)
+    applications.js   builder applications
+    builders.js       /setign /tier /leaderboard /builderinfo
+    prices.js         /setbuildprice presets
+    ticket-utils.js   /add /remove /rename
+    payouts.js        Mark-as-Paid button
+    strikes.js        strikes, /removebuilder, /roleremove
+    activity.js       /activitycheck
+    loa.js            /loa
+    ratings.js        ratings + daily summary chart
+    levels.js         XP, /rank /levels
+    afk.js            !afk
+    calc.js           /calc, !calc
+  services/           store (JSON db), access, renamer, entries, tiers, profiles
+  util/               money (k/m/b), calc, parse, perms, discord helpers
+test/                 unit + end-to-end tests (npm test)</code></pre>
+</section>
+
+<!-- ============================ TROUBLE ============================ -->
+<section id="trouble">
+  <h2><span class="en">Troubleshooting & FAQ</span><span class="zh">故障排除与常见问题</span></h2>
+  <div class="en">
+    <details><summary>The bot stops at start-up and mentions "disallowed intents"</summary><p>Turn ON both <b>Message Content Intent</b> and <b>Server Members Intent</b> in the Developer Portal (Bot → Privileged Gateway Intents), save, and start the bot again.</p></details>
+    <details><summary>Slash commands do not appear</summary><p>Run <code>npm run deploy</code>, then restart Discord (Ctrl+R). Check <code>CLIENT_ID</code> and <code>GUILD_ID</code>. Run it again after every update.</p></details>
+    <details><summary><code>!afk</code> / <code>!cfm</code> / <code>!done</code> do nothing</summary><p>Message Content Intent is off (Part A, step 3).</p></details>
+    <details><summary>"Missing Permissions" when a ticket is created</summary><p>Give the bot Manage Channels and Manage Roles, and place its role above the staff roles.</p></details>
+    <details><summary>Roles are not pinged</summary><p>Make the role mentionable or give the bot Mention All Roles (Administrator includes it).</p></details>
+    <details><summary>"The payment log channel is not set up"</summary><p>Run the <code>/config channel</code> commands from Part D2.</p></details>
+    <details><summary>The activity check never warns anyone, or logs an error every few seconds</summary><p>Most often the Server Members Intent is off, or the bot cannot read the channel's message history. Switch the intent on and restart. A check retries automatically on the next 20-second sweep.</p></details>
+    <details><summary>The <code>[LOA]</code> tag was not added</summary><p>The bot's role must be above the person's highest role, and it needs Manage Nicknames. The server owner's nickname can never be changed by a bot. The LOA itself still works.</p></details>
+    <details><summary>Nobody reacted but the bot did not strike them</summary><p>Check they are not on <code>/loa list</code>, that they still have the Builder role, and that the check was not cancelled. After a warning, only people who were warned can be struck.</p></details>
+    <details><summary>Did the new level curve reset anyone's XP?</summary><p>No. XP is never touched. Only the level shown (and the level role) is re-computed from the XP at start-up.</p></details>
+    <details><summary>How do I change the tax or the dig price later?</summary><p>As a supreme: <code>/config tax percent:15</code>, <code>/config taxfree below:100m</code>, <code>/config digrate rate:200</code>.</p></details>
+    <details><summary>Can I change how long a strike lasts or how many remove the role?</summary><p>Yes: <code>STRIKE_DAYS</code> and <code>STRIKE_LIMIT</code> in <code>src/config.js</code>, then restart the bot.</p></details>
+    <details><summary>I moved the bot to a new server / host</summary><p>Copy <code>data/db.json</code> and your <code>.env</code>, run <code>npm install</code>, <code>npm run deploy</code>, <code>npm start</code>. Everything resumes.</p></details>
+  </div>
+  <div class="zh">
+    <details><summary>机器人启动时停止，并提到 "disallowed intents"</summary><p>在开发者后台（Bot → Privileged Gateway Intents）同时打开 <b>Message Content Intent</b> 和 <b>Server Members Intent</b>，保存后重新启动机器人。</p></details>
+    <details><summary>看不到斜杠指令</summary><p>运行 <code>npm run deploy</code>，然后重启 Discord（Ctrl+R）。检查 <code>CLIENT_ID</code> 和 <code>GUILD_ID</code>。每次更新后都要重新运行一次。</p></details>
+    <details><summary><code>!afk</code> / <code>!cfm</code> / <code>!done</code> 没反应</summary><p>Message Content Intent 没有开启（A 部分第 3 步）。</p></details>
+    <details><summary>创建工单时提示 "Missing Permissions"</summary><p>给机器人「管理频道」和「管理身份组」权限，并把它的身份组放在员工身份组之上。</p></details>
+    <details><summary>身份组没有被 @</summary><p>把该身份组设为可提及，或给机器人「提及所有身份组」权限（管理员权限已包含）。</p></details>
+    <details><summary>提示 "The payment log channel is not set up"</summary><p>运行 D2 中的 <code>/config channel</code> 指令。</p></details>
+    <details><summary>活跃度检查从不发警告，或每隔几秒就报错</summary><p>最常见的原因是 Server Members Intent 没开，或机器人无法读取该频道的消息历史。打开该 Intent 并重启。检查会在下一次 20 秒轮询时自动重试。</p></details>
+    <details><summary><code>[LOA]</code> 标签没有加上</summary><p>机器人的身份组必须高于对方最高的身份组，并且需要「管理昵称」权限。服务器所有者的昵称机器人永远无法修改。LOA 本身仍然生效。</p></details>
+    <details><summary>有人没点勾，但机器人没给 Strike</summary><p>检查对方是否在 <code>/loa list</code> 中、是否还拥有建造者身份组、检查是否被取消。发出警告后，只有被警告过的人才会被给 Strike。</p></details>
+    <details><summary>新的等级曲线会重置别人的经验吗？</summary><p>不会。经验值完全不会被改动，只是启动时根据经验重新计算显示的等级（和等级身份组）。</p></details>
+    <details><summary>之后怎么修改税率或挖掘单价？</summary><p>以 Supreme 身份：<code>/config tax percent:15</code>、<code>/config taxfree below:100m</code>、<code>/config digrate rate:200</code>。</p></details>
+    <details><summary>能改 Strike 的有效时长或移除身份组所需的数量吗？</summary><p>可以：修改 <code>src/config.js</code> 中的 <code>STRIKE_DAYS</code> 和 <code>STRIKE_LIMIT</code>，然后重启机器人。</p></details>
+    <details><summary>我要把机器人迁移到新服务器 / 新主机</summary><p>复制 <code>data/db.json</code> 和 <code>.env</code>，运行 <code>npm install</code>、<code>npm run deploy</code>、<code>npm start</code>，一切都会继续。</p></details>
+  </div>
+  <footer>
+    <span class="en">DonutSMP Bot guide. Built with discord.js v14 and a single JSON file. Host this page as-is on GitHub Pages; it is one self-contained HTML file.</span>
+    <span class="zh">DonutSMP 机器人指南。基于 discord.js v14 和单个 JSON 文件。可直接把本页托管到 GitHub Pages，它只是一个独立的 HTML 文件。</span>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------- language ---------- */
+function setLang(l){
+  root.setAttribute("data-lang",l); root.setAttribute("lang",l==="zh"?"zh-CN":"en");
+  $("#btnEn").setAttribute("aria-pressed",l==="en"); $("#btnZh").setAttribute("aria-pressed",l==="zh");
+  store("dsmp-lang",l);
+  document.title = l==="zh" ? "DonutSMP 机器人使用指南" : "DonutSMP Bot Guide";
+  renderCommands(); renderChannels(); renderJourney(); updateTimeline(); updateProgress();
+}
+$("#btnEn").onclick=function(){setLang("en")}; $("#btnZh").onclick=function(){setLang("zh")};
+var lang=function(){return root.getAttribute("data-lang")};
+
+/* ---------- theme ---------- */
+var mq=window.matchMedia("(prefers-color-scheme: dark)");
+function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":mq.matches}
+function setTheme(t){root.setAttribute("data-theme",t);store("dsmp-theme",t);$("#themeBtn").setAttribute("aria-pressed",t==="dark");
+  $("#themeBtn").innerHTML=t==="dark"?'<span class="en">Light mode</span><span class="zh">浅色模式</span>':'<span class="en">Dark mode</span><span class="zh">深色模式</span>'}
+$("#themeBtn").onclick=function(){setTheme(isDark()?"light":"dark")};
+var st=store("dsmp-theme"); setTheme(st==="dark"||st==="light"?st:(mq.matches?"dark":"light"));
+
+/* ---------- mobile menu + scroll spy ---------- */
+$("#menuBtn").onclick=function(){var o=document.body.classList.toggle("menu");this.setAttribute("aria-expanded",o)};
+$$("#side a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu");$("#menuBtn").setAttribute("aria-expanded","false")})});
+var links=$$("#side a"), secs=links.map(function(a){return $(a.getAttribute("href"))});
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-20% 0px -70% 0px"});
+  secs.forEach(function(s){s&&io.observe(s)});
+}
+
+/* ---------- copy buttons ---------- */
+$$("pre").forEach(function(p){
+  var b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Copy";
+  b.onclick=function(){var t=p.querySelector("code").innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="✓";setTimeout(function(){b.textContent="Copy"},1200)},function(){b.textContent="Ctrl+C";setTimeout(function(){b.textContent="Copy"},1200)})};
+  p.appendChild(b);
+});
+
+/* ---------- ticket journey (hero) ---------- */
+var J=[
+ {n:"🟡┃awaiting-payment-steve",who:["Customer + Mod+","顾客 + Mod+"],t:["Ticket opened","工单已打开"],
+  d:["The customer filled in the form. A Mod+ sets the price with /setprice (or confirms the dig price). The customer presses I'm Ready To Pay, a payment confirmer claims it, and the customer pays in-game.","顾客填写了表单。Mod+ 用 /setprice 设定价格（或确认挖掘价格）。顾客点击 I'm Ready To Pay，付款确认员接手后，顾客在游戏内付款。"]},
+ {n:"🔴┃unclaimed-steve",who:["Payment confirmer","付款确认员"],t:["Paid, waiting for a builder","已付款，等待接单"],
+  d:["The confirmer pressed Confirm Paid and sent the screenshot to #payment-log. Builders are pinged with the price and what they will receive after tax. Nobody claimed it for 48 hours? The customer can pick a 100% refund.","确认员点击了 Confirm Paid 并把截图发到 #payment-log。建造者会被 @，并看到价格和税后实得金额。如果 48 小时无人接单，顾客可以选择 100% 退款。"]},
+ {n:"🟢┃claimed-steve",who:["Builder","建造者"],t:["A builder is on it","建造者正在处理"],
+  d:["A builder typed /claim. From now on only the claimer, ticket support, mods and supremes can type. Each builder holds one active ticket.","建造者输入了 /claim。此后只有接单者、工单客服、管理员和 Supreme 能发言。每位建造者同一时间只有一张进行中的工单。"]},
+ {n:"✅┃awaiting-done-steve",who:["Customer","顾客"],t:["Customer is satisfied","顾客已满意"],
+  d:["The customer typed !cfm and answered Yes to \"Are you fully satisfied?\". Now the builder can finish.","顾客输入了 !cfm，并对「你是否完全满意？」回答了「是」。现在建造者可以完成工单了。"]},
+ {n:"✅┃done-steve",who:["Builder","建造者"],t:["Done, payout created","完成，已生成付款记录"],
+  d:["The builder typed !done. Payment entry P-0001 appears in #payment-entries with the payout (minus tax above 55m), and the customer is asked to vouch in #are-we-legit.","建造者输入了 !done。#payment-entries 中出现付款记录 P-0001（超过 55m 时扣税后的金额），并请顾客到 #are-we-legit 留下好评。"]}
+];
+var jSel=0, played=false;
+function renderJourney(){
+  var L=$("#chlist"), z=lang()==="zh"?1:0;
+  $$("button",L).forEach(function(b){b.remove()});
+  J.forEach(function(s,i){
+    var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===jSel);b.textContent=s.n;b.id="jt"+i;
+    b.onclick=function(){jSel=i;renderJourney()};L.appendChild(b);
+  });
+  var s=J[jSel];
+  $("#jdetail").innerHTML='<span class="who">'+s.who[z]+'</span><h3>'+s.t[z]+'</h3><p>'+s.d[z]+'</p>';
+}
+renderJourney();
+(function play(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var i=0; function step(){ if(played)return; jSel=i; renderJourney(); var b=$("#jt"+i); if(b)b.classList.add("pulse"); i++; if(i<J.length) setTimeout(step,1100); else setTimeout(function(){jSel=0;renderJourney()},1400) }
+  setTimeout(step,700);
+  $("#chlist").addEventListener("click",function(){played=true},true);
+})();
+
+/* ---------- setup checklist ---------- */
+var CHK=[
+ ["Created the Discord application and copied the token","已创建 Discord 应用并复制 Token"],
+ ["Turned ON Message Content Intent and Server Members Intent","已开启 Message Content Intent 和 Server Members Intent"],
+ ["Invited the bot with the bot + applications.commands scopes","已使用 bot + applications.commands scope 邀请机器人"],
+ ["Installed Node.js 20+ and ran npm install","已安装 Node.js 20+ 并运行 npm install"],
+ ["Filled in .env (token, client ID, server ID, supreme IDs)","已填写 .env（Token、Client ID、服务器 ID、Supreme ID）"],
+ ["Ran npm run deploy and npm start","已运行 npm run deploy 和 npm start"],
+ ["Dragged the bot's role above staff / builder / level roles","已把机器人身份组拖到员工 / 建造者 / 等级身份组之上"],
+ ["Created the channels and ran the /config channel commands","已创建频道并运行 /config channel 指令"],
+ ["Ran /setstrikechannel and /setratingchannel","已运行 /setstrikechannel 和 /setratingchannel"],
+ ["Added the builder, payconfirmer and staff ladder groups with /config add","已用 /config add 添加 builder、payconfirmer 和员工阶梯"],
+ ["Set the dig rate with /config digrate","已用 /config digrate 设置挖掘单价"],
+ ["Posted the panels with /panel","已用 /panel 发布面板"],
+ ["Checked everything with /config view","已用 /config view 检查全部配置"]
+];
+var done=[]; try{done=JSON.parse(store("dsmp-chk")||"[]")}catch(e){done=[]}
+(function(){var box=$("#checklist");
+  CHK.forEach(function(c,i){
+    var l=document.createElement("label");l.className="chk";
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=done.indexOf(i)>-1;
+    var sp=document.createElement("span");sp.innerHTML='<span class="en">'+c[0]+'</span><span class="zh">'+c[1]+'</span>';
+    cb.onchange=function(){done=done.filter(function(x){return x!==i});if(cb.checked)done.push(i);store("dsmp-chk",JSON.stringify(done));updateProgress()};
+    l.appendChild(cb);l.appendChild(sp);box.appendChild(l);
+  });
+})();
+function updateProgress(){
+  $("#prog").style.width=(done.length/CHK.length*100)+"%";
+  $("#progText").textContent=lang()==="zh"?("已完成 "+done.length+" / "+CHK.length+" 项"):(done.length+" of "+CHK.length+" steps done");
+}
+
+/* ---------- activity timeline ---------- */
+function fmtH(h){var z=lang()==="zh";if(h<24)return h+(z?" 小时":"h");var d=Math.floor(h/24),r=h%24;return z?(d+" 天"+(r?r+" 小时":"")):(d+"d"+(r?" "+r+"h":""))}
+function updateTimeline(){
+  var h=Math.max(1,parseInt($("#tlH").value,10)||24), g=Math.max(0,parseInt($("#tlG").value,10)||0), z=lang()==="zh";
+  var total=h+g, w=g===0?100:(h/total*100);
+  $("#tl").style.setProperty("--w1",w+"%");
+  $("#tlBm").style.display=g===0?"none":"";
+  $("#tlA").textContent=z?"发布 (0)":"Posted (0)";
+  $("#tlB").textContent=(z?"警告 +":"Warning +")+fmtH(h);
+  $("#tlC").textContent=g===0?((z?"Strike（无警告）+":"Strike, no warning +")+fmtH(h)):((z?"Strike +":"Strike +")+fmtH(total));
+  $("#tlCmd").innerHTML="<code>/activitycheck start hours:"+h+" grace:"+g+"</code>";
+}
+$("#tlH").oninput=updateTimeline;$("#tlG").oninput=updateTimeline;
+
+/* ---------- level calculator ---------- */
+function lvUpdate(){
+  var n=Math.min(100,Math.max(0,parseInt($("#lvIn").value,10)||0)), B=100, G=1.22, tot=0;
+  for(var i=0;i<n;i++)tot+=Math.round(B*Math.pow(G,i));
+  var next=Math.round(B*Math.pow(G,n)), f=function(x){return x.toLocaleString(lang()==="zh"?"zh-CN":"en-US")};
+  $("#lvNext").textContent=f(next);$("#lvTotal").textContent=f(tot);
+  var d=tot/3800; $("#lvDays").textContent=d<1?"<1":(d<100?d.toFixed(1):f(Math.round(d)));
+}
+$("#lvIn").oninput=lvUpdate; lvUpdate();
+var _sl=setLang;
+
+/* ---------- command reference ---------- */
+/* [name, args, who, group, EN, ZH] */
+var C=[
+ ["/config add","group role/user","supreme","setup","Add a role or user to a group","把身份组或成员添加到某个组"],
+ ["/config remove","group role/user","supreme","setup","Remove a role or user from a group","从某个组移除身份组或成员"],
+ ["/config channel","key channel","supreme","setup","Set a channel or category (tickets_category, service_category, pay_claims, pay_log, pay_entries, vouch, mod_log, applications, builder_welcome, leaderboard, strikes, ratings, levelup)","设置频道或分类（tickets_category、service_category、pay_claims、pay_log、pay_entries、vouch、mod_log、applications、builder_welcome、leaderboard、strikes、ratings、levelup）"],
+ ["/config digrate","rate","supreme","setup","Price per dug block (k/m/b and decimals accepted)","挖掘每格单价（支持 k/m/b 和小数）"],
+ ["/config tax","percent","supreme","setup","Tax % taken from builder payouts (default 20)","从建造者收入中扣除的税率 %（默认 20）"],
+ ["/config taxfree","below","supreme","setup","Prices below this are tax-free (default 55m)","低于此价格免税（默认 55m）"],
+ ["/config view","","supreme","setup","Show the whole configuration","显示全部配置"],
+ ["/panel","type","supreme","setup","Post the Tickets, Services or Builder Applications panel in this channel","在当前频道发布 Tickets、Services 或 Builder Applications 面板"],
+ ["/appq add|remove|list","question / number","supreme","setup","Manage builder application questions (question 1 = IGN is fixed)","管理建造者申请问题（第 1 题 IGN 固定）"],
+ ["/tier add|remove|list","builds role","supreme","builders","Tier roles by completed builds (highest kept, @builder never removed)","按完成单数授予的等级身份组（只保留最高，@builder 永不移除）"],
+ ["/setstrikechannel","channel","supreme","strikes","Where strike reports are posted","Strike 报告发布的频道"],
+ ["/setratingchannel","channel","supreme","ratings","Ratings and daily summary channel","评分和每日汇总的频道"],
+ ["/levelrole add|remove|list","level role","supreme","levels","Role rewards for levels (the highest is kept)","等级身份组奖励（只保留最高）"],
+ ["/unclaim","","supreme","service","The claiming builder or a supreme returns the ticket to the pool","接单的建造者或 Supreme 把工单放回待接池"],
+
+ ["/setign","user ign","admin","builders","Set a builder's in-game name (used in payment entries)","设置建造者的游戏名（用于付款记录）"],
+ ["/refund","[reason]","admin","service","Instant 100% refund entry after payment","付款后立即生成 100% 退款记录"],
+ ["/strike","user note [reporter]","admin","strikes","Give a strike (30 days). 3 active = Builder role removed + owner ping","给予一条 Strike（30 天）。3 条有效 = 移除建造者身份组并 @ 所有者"],
+ ["/removestrike","user strike","admin","strikes","Remove one strike by its number","按编号移除一条 Strike"],
+ ["/removebuilder","user reason","admin","strikes","Instantly remove the Builder role (e.g. scamming)","立即移除建造者身份组（例如诈骗）"],
+ ["/activitycheck start","[hours] [grace] [note] [channel]","admin","activity","Post a green-tick message pinging Builders. No reaction after hours = warning; still none after grace = strike (Inactive)","发布带绿色勾、@ 建造者的消息。hours 后未点勾 = 警告；grace 后仍未点 = Strike（Inactive）"],
+ ["/activitycheck status","","admin","activity","Who has reacted and who has not","谁已点勾，谁还没点"],
+ ["/activitycheck cancel","","admin","activity","Stop the running activity check","停止正在进行的活跃度检查"],
+ ["/loa add","user [reason] [days]","admin","activity","Leave of absence: [LOA] before the nickname + skipped by activity checks","请假：昵称前加 [LOA]，并被活跃度检查跳过"],
+ ["/loa remove","user","admin","activity","End LOA and restore the nickname","结束 LOA 并恢复昵称"],
+ ["/levelignore","channel","admin","levels","Toggle a channel or category that gives no XP","切换某个频道或分类是否不产生经验"],
+ ["/xp set|reset","user [amount]","admin","levels","Set or reset someone's total XP","设置或重置某人的总经验"],
+ ["/ratingsummary","","admin","ratings","Post the ratings summary now","立即发布评分汇总"],
+ ["Approve / Reject","buttons","admin","builders","Review builder applications","审核建造者申请"],
+
+ ["/ban","user [reason] [delete_days]","srmod","mod","Ban (DMs the user first)","封禁（会先私信该用户）"],
+ ["/unban","user_id [reason]","srmod","mod","Unban by ID","按 ID 解封"],
+ ["/cancel","[reason]","srmod","service","Instant 70% refund entry (or close with no entry if unpaid). Also the cancel group","立即生成 70% 退款记录（未付款则直接关闭、不生成记录）。cancel 组也可用"],
+ ["/roleremove","user reason","srmod","strikes","Remove a builder's role at their own request","应建造者本人要求移除其身份组"],
+ ["/setbuildprice","schematic price","srmod","builders","Preset price for a build code like G1 (also preset_cmds)","为 G1 这类建筑编号设置预设价格（preset_cmds 组也可用）"],
+ ["/removebuildprice","schematic","srmod","builders","Delete a preset price (also preset_cmds)","删除预设价格（preset_cmds 组也可用）"],
+ ["/leaderboardpost","","srmod","builders","Post the leaderboard to the leaderboard channel (also preset_cmds)","把排行榜发布到排行榜频道（preset_cmds 组也可用）"],
+
+ ["/kick","user [reason]","mod","mod","Kick","踢出"],
+ ["/timeout","user duration [reason]","mod","mod","Mute: 10m, 2h, 1d, 1h30m (max 28d)","禁言：10m、2h、1d、1h30m（最长 28 天）"],
+ ["/untimeout","user [reason]","mod","mod","Remove a timeout","解除禁言"],
+ ["/clearwarnings","user","mod","mod","Remove all warnings","清除全部警告"],
+ ["/purge","amount [user]","mod","mod","Bulk delete 1-100 recent messages, optionally one user's","批量删除最近 1-100 条消息，可只删某个用户的"],
+ ["/lock · /unlock","","mod","mod","Stop / allow @everyone from typing in this channel","禁止 / 允许 @everyone 在此频道发言"],
+ ["/slowmode","seconds","mod","mod","Slowmode (0 = off)","慢速模式（0 = 关闭）"],
+ ["/setprice","amount","mod","service","Set the price (1.5m, 250k, 2b). Can be used again after payment: higher = pay the difference, lower = refund entry. Also the modplus group","设定价格（1.5m、250k、2b）。付款后可再次使用：涨价 = 补差价，降价 = 退款记录。modplus 组也可用"],
+ ["Confirm Price","button","mod","service","Confirm the bot-calculated dig price (x·y·z × rate)","确认机器人计算出的挖掘价格（x·y·z × 单价）"],
+ ["/strikes","user","mod","strikes","Show someone's strikes","查看某人的 Strike"],
+ ["/loa list","","mod","activity","Everyone currently on LOA","当前所有 LOA 成员"],
+
+ ["/warn","user reason","helper","mod","Add a warning (DMs the user)","添加警告（会私信该用户）"],
+ ["/warnings","user","helper","mod","List someone's warnings (activity-check warnings appear here too)","列出某人的警告（活跃度检查产生的警告也在此处）"],
+ ["/add","user","helper","tickets","Add any person to the ticket (also the claiming builder / ticket_support)","把任何人加入该工单（接单建造者 / ticket_support 也可用）"],
+ ["/remove","user","helper","tickets","Remove someone you added (not the owner or claimer)","移除你添加的人（不能移除所有者或接单者）"],
+ ["/rename","name","helper","tickets","Rename the channel (Discord's 2 per 10 min limit applies)","重命名频道（受 Discord 每 10 分钟 2 次限制）"],
+ ["/close","","helper","tickets","Delete this ticket (any type). Also removes its payment-claim message","删除该工单（任何类型），同时删除其付款接手消息"],
+ ["/summary","","helper","service","Show IGN, build / dimensions, region, price and builder payout (also builders)","显示 IGN、建筑 / 尺寸、地区、价格和建造者收入（建造者也可用）"],
+
+ ["/claim","","builder","service","Claim a paid ticket (one active ticket per builder)","接手一张已付款的工单（每位建造者同时只能有一张）"],
+ ["!done","","builder","service","Finish the ticket and create the payment entry","完成工单并生成付款记录"],
+ ["/buildprices","","builder","builders","List preset build prices","列出预设建筑价格"],
+ ["Claim · Confirm Paid · Not Paid · Release Claim","buttons","confirmer","service","Payment confirmer buttons in #payment-claims","#payment-claims 中的付款确认员按钮"],
+
+ ["!cfm","","anyone","service","Customer: \"Fully satisfied?\" Yes moves the ticket to awaiting-done","顾客：「是否完全满意？」点是则进入 awaiting-done"],
+ ["I'm Ready To Pay","button","anyone","service","Customer button that pings the payment confirmers","顾客按钮，会 @ 付款确认员"],
+ ["/leaderboard","","anyone","builders","Top 10 builders by completed builds","完成单数前 10 的建造者"],
+ ["/builderinfo","[user]","anyone","builders","IGN, builds, rank, earnings, tier, active ticket","IGN、完成数、排名、收入、等级、进行中的工单"],
+ ["/rank","[user]","anyone","levels","Level, XP and voice hours","等级、经验和语音时长"],
+ ["/levels","","anyone","levels","Top 10 most active members","最活跃的前 10 名成员"],
+ ["/calc · !calc","expression","anyone","extras","Calculator: + - * / and parentheses","计算器：+ - * / 和括号"],
+ ["!afk","[reason]","anyone","extras","Go AFK; others can leave a message or ask for a reminder","进入 AFK；他人可以留言或请求提醒"]
+];
+var WHO={supreme:["Supreme","Supreme"],admin:["Admin","管理员"],srmod:["Sr.Mod","高级版主"],mod:["Mod","版主"],helper:["Helper","助手"],builder:["Builder","建造者"],confirmer:["Payment confirmer","付款确认员"],anyone:["Anyone","所有人"]};
+var CAT=[["all","All","全部"],["setup","Setup","设置"],["service","Build & dig","建造/挖掘"],["tickets","Tickets","工单"],["builders","Builders","建造者"],["strikes","Strikes","Strike"],["activity","Activity & LOA","活跃度与 LOA"],["levels","Levels","等级"],["ratings","Ratings","评分"],["mod","Moderation","管理"],["extras","Extras","其他"]];
+var fCat="all", fWho="all";
+function pillClass(w){return "pill p-"+(w==="builder"||w==="confirmer"?"anyone":w)}
+function renderChips(){
+  var z=lang()==="zh"?2:1, box=$("#chips"); box.innerHTML="";
+  CAT.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c[z];b.setAttribute("aria-pressed",fCat===c[0]);b.onclick=function(){fCat=c[0];renderCommands()};box.appendChild(b)});
+  var sep=document.createElement("span");sep.style.cssText="width:12px";box.appendChild(sep);
+  [["all","All roles","所有权限"]].concat(Object.keys(WHO).map(function(k){return [k,WHO[k][0],WHO[k][1]]})).forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.textContent=c[z];b.setAttribute("aria-pressed",fWho===c[0]);b.onclick=function(){fWho=c[0];renderCommands()};box.appendChild(b)});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderCommands(){
+  var z=lang()==="zh"?1:0, q=($("#q").value||"").toLowerCase().trim(), out="", n=0;
+  renderChips(); $("#q").placeholder=z?"例如：strike、loa、/claim":"e.g. strike, loa, /claim";
+  C.forEach(function(c){
+    if(fCat!=="all"&&c[3]!==fCat)return; if(fWho!=="all"&&c[2]!==fWho)return;
+    var hay=(c[0]+" "+c[1]+" "+c[4]+" "+c[5]).toLowerCase(); if(q&&hay.indexOf(q)<0)return;
+    n++; out+='<div class="cmd"><div><code class="n">'+esc(c[0])+'</code>'+(c[1]?'<span class="a">'+esc(c[1])+'</span>':'')+'</div><div><span class="'+pillClass(c[2])+'">'+WHO[c[2]][z]+'</span></div><div class="d">'+esc(c[4+z])+'</div></div>';
+  });
+  $("#cmds").innerHTML=out||'<div class="empty">'+(z?"没有匹配的指令。试试清除搜索或筛选。":"No commands match. Clear the search or filters.")+'</div>';
+  $("#cmdCount").textContent=z?("显示 "+n+" / "+C.length+" 条"):("Showing "+n+" of "+C.length);
+}
+$("#q").oninput=renderCommands;
+
+/* ---------- channel keys table ---------- */
+var CH=[
+ ["tickets_category","Category for Support / Spawner / Giveaway tickets","支持 / 刷怪笼 / 抽奖工单所在的分类"],
+ ["service_category","Category for Build / Dig tickets","建造 / 挖掘工单所在的分类"],
+ ["pay_claims","Where payment-claim messages appear","付款接手消息出现的频道"],
+ ["pay_log","Confirmed payments and screenshots","已确认的付款和截图"],
+ ["pay_entries","Payment (P-) and Refund (R-) entries","付款 (P-) 和退款 (R-) 记录"],
+ ["vouch","Vouch channel (#are-we-legit)","好评频道 (#are-we-legit)"],
+ ["mod_log","Moderation and ticket log","管理与工单日志"],
+ ["applications","Builder applications for review","待审核的建造者申请"],
+ ["builder_welcome","New builders are welcomed here","欢迎新建造者的频道"],
+ ["leaderboard","Builder leaderboard (/leaderboardpost)","建造者排行榜 (/leaderboardpost)"],
+ ["strikes","Strike reports, role removals, LOA notices (set with /setstrikechannel)","Strike 报告、身份组移除、LOA 通知（用 /setstrikechannel 设置）"],
+ ["ratings","Ratings and daily summary (set with /setratingchannel)","评分和每日汇总（用 /setratingchannel 设置）"],
+ ["levelup","Level-up announcements (default: where they levelled)","升级公告（默认：成员升级时所在的频道）"]
+];
+function renderChannels(){var z=lang()==="zh"?2:1;$("#chanTable").innerHTML='<tr><th>key</th><th>'+(z===2?"用途":"Used for")+'</th></tr>'+CH.map(function(c){return '<tr><td><code>'+c[0]+'</code></td><td>'+c[z]+'</td></tr>'}).join("")}
+
+/* ---------- start ---------- */
+var saved=store("dsmp-lang"), guess=(navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en";
+setLang(saved==="zh"||saved==="en"?saved:guess);
+})();
+</script>
+</body>
+</html>
